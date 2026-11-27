@@ -106,75 +106,39 @@ export const EthnotechLogo: React.FC<ProviderLogoProps> = ({ className = '', siz
   </svg>
 );
 
-// 5. Official GDG (Google Developer Groups) On Campus Vector
+// 5. Official GDG (Google Developer Groups) On Campus Logo
 export const GdgLogo: React.FC<ProviderLogoProps> = ({ className = '', size = 26 }) => (
-  <svg
-    viewBox="0 0 48 48"
+  <img
+    src="/images/gdg-logo.png"
+    alt="GDG on Campus"
     width={size}
     height={size}
-    className={className}
-    xmlns="http://www.w3.org/2000/svg"
-    aria-label="GDG on Campus"
-  >
-    {/* GDG Brackets in Official 4 Google Colors */}
-    <g transform="translate(4, 8)">
-      {/* Left Bracket: Blue & Red */}
-      <path d="M12 4 L4 16 L12 28" stroke="#4285F4" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      <circle cx="4" cy="16" r="3" fill="#EA4335" />
-      {/* Right Bracket: Yellow & Green */}
-      <path d="M28 4 L36 16 L28 28" stroke="#34A853" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      <circle cx="36" cy="16" r="3" fill="#FBBC05" />
-    </g>
-  </svg>
+    style={{ width: size, height: size }}
+    className={`object-contain shrink-0 ${className}`}
+  />
 );
 
-// 6. Google Cloud Arcade Facilitator Program Vector
+// 6. Google Cloud Arcade Facilitator Program Logo
 export const GoogleCloudArcadeLogo: React.FC<ProviderLogoProps> = ({ className = '', size = 26 }) => (
-  <svg
-    viewBox="0 0 48 48"
+  <img
+    src="/images/google-cloud-logo.png"
+    alt="Google Cloud Arcade"
     width={size}
     height={size}
-    className={className}
-    xmlns="http://www.w3.org/2000/svg"
-    aria-label="Google Cloud Arcade"
-  >
-    <circle cx="24" cy="24" r="22" fill="#0C1322" stroke="#4285F4" strokeWidth="2" />
-    {/* Glowing Arcade Pixel Joystick / Cloud Crest */}
-    <path
-      d="M17 19 C17 15.5 20.5 13 24 13 C27.5 13 31 15.5 31 19 C34 19.5 36 22 36 25 C36 28.5 33 31 29 31 H17 C13.5 31 11 28.5 11 25 C11 22 13.5 19.5 17 19 Z"
-      fill="#4285F4"
-      opacity="0.9"
-    />
-    <circle cx="20" cy="23" r="2" fill="#EA4335" />
-    <circle cx="24" cy="23" r="2" fill="#FBBC05" />
-    <circle cx="28" cy="23" r="2" fill="#34A853" />
-    <text x="24" y="40" textAnchor="middle" fill="#00E5FF" fontSize="7" fontFamily="'JetBrains Mono', monospace" fontWeight="800">
-      ARCADE
-    </text>
-  </svg>
+    style={{ width: size, height: size }}
+    className={`object-contain shrink-0 ${className}`}
+  />
 );
 
-// 7. Yuva Intern by Henry Harvin Vector
+// 7. Yuva Intern by Henry Harvin Logo
 export const YuvaInternLogo: React.FC<ProviderLogoProps> = ({ className = '', size = 26 }) => (
-  <svg
-    viewBox="0 0 72 36"
-    width={Math.round((size * 72) / 36)}
+  <img
+    src="/images/yuva-intern-logo.png"
+    alt="Yuva Intern"
     height={size}
-    className={className}
-    xmlns="http://www.w3.org/2000/svg"
-    aria-label="Yuva Intern"
-  >
-    <rect width="72" height="36" rx="8" fill="#FFFFFF" />
-    {/* Yuva Text */}
-    <text x="6" y="20" fill="#FF5722" fontFamily="'Space Grotesk', system-ui, sans-serif" fontWeight="900" fontSize="18" letterSpacing="-0.5px">
-      yuva
-    </text>
-    {/* Intern Subtitle */}
-    <text x="6" y="30" fill="#37474F" fontFamily="'Inter', system-ui, sans-serif" fontWeight="800" fontSize="8" letterSpacing="1px">
-      INTERN
-    </text>
-    <circle cx="62" cy="18" r="4.5" fill="#FF5722" />
-  </svg>
+    style={{ height: size, width: 'auto' }}
+    className={`object-contain shrink-0 rounded-md bg-white/95 px-1.5 py-0.5 ${className}`}
+  />
 );
 
 // 8. Provider Logo Mapper Helper
