@@ -325,8 +325,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 >
                   {!imgError ? (
                     <img
-                      src={`${import.meta.env.BASE_URL}images/profile.png`}
-                      alt="Praveenkumar Mokashi - ECE Student & Developer"
+                      src={`${import.meta.env.BASE_URL}images/praveenkumar-mokashi-profile-2026.png`}
+                      alt="Praveenkumar Mokashi — ECE Student, Developer & Cybersecurity Enthusiast"
                       width={400}
                       height={400}
                       fetchPriority="high"

@@ -73,8 +73,11 @@ export const QuickLauncher: React.FC<QuickLauncherProps> = ({
                   style={{ background: 'var(--surface)' }}
                 >
                   <img
-                    src="/images/profile.png"
-                    alt="Praveenkumar Mokashi - ECE Student & Cybersecurity Enthusiast"
+                    src="/images/praveenkumar-mokashi-profile-2026.png"
+                    alt="Praveenkumar Mokashi — ECE Student, Developer & Cybersecurity Enthusiast"
+                    width={40}
+                    height={40}
+                    decoding="async"
                     className="w-full h-full object-cover object-center"
                     onError={(e) => {
                       (e.target as HTMLElement).style.display = 'none';

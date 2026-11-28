@@ -305,8 +305,11 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
 
                     {!imgError ? (
                       <img
-                        src="/images/profile.png"
-                        alt="Praveenkumar Mokashi - ECE Student & Cybersecurity Enthusiast"
+                        src="/images/praveenkumar-mokashi-profile-2026.png"
+                        alt="Praveenkumar Mokashi — ECE Student, Developer & Cybersecurity Enthusiast"
+                        width={144}
+                        height={144}
+                        decoding="async"
                         className="w-full h-full object-cover object-center rounded-xl transition-transform duration-500 group-hover:scale-105"
                         onError={() => setImgError(true)}
                       />
