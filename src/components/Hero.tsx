@@ -331,7 +331,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                       height={400}
                       fetchPriority="high"
                       decoding="async"
-                      className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
+                      className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
                       onError={() => setImgError(true)}
                     />
                   ) : (
