@@ -95,7 +95,7 @@ export const About: React.FC<AboutProps> = ({ onOpenResume }) => {
           >
             <div className="flex items-center gap-2.5 font-space font-bold text-lg text-[var(--text-primary)]">
               <GraduationCap className="w-5 h-5 text-[var(--electric-blue)]" />
-              <span>Engineering Journey</span>
+              <h3 className="font-space font-bold text-lg text-[var(--text-primary)] m-0">Engineering Journey</h3>
             </div>
 
             <p className="font-sans text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed m-0">

@@ -327,6 +327,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                     <img
                       src={`${import.meta.env.BASE_URL}images/profile.png`}
                       alt="Praveenkumar Mokashi - ECE Student & Developer"
+                      width={400}
+                      height={400}
+                      fetchPriority="high"
+                      decoding="async"
                       className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
                       onError={() => setImgError(true)}
                     />

@@ -253,9 +253,9 @@ export const Journey: React.FC = () => {
                       </div>
 
                       <div className="flex flex-col">
-                        <span className="font-space font-bold text-base text-[var(--text-primary)] leading-tight">
+                        <h3 className="font-space font-bold text-base text-[var(--text-primary)] leading-tight m-0">
                           {meta.name}
-                        </span>
+                        </h3>
                         <span className="font-mono text-[11px] text-[var(--text-muted)]">
                           {meta.tagline}
                         </span>
