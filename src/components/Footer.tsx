@@ -43,29 +43,29 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Quick Nav Links */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-sans text-[var(--text-secondary)]">
-            <button onClick={() => scrollTo('home')} className="hover:text-[var(--text-primary)] transition-colors">
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-sans text-[var(--text-secondary)]">
+            <a href="#home" onClick={(e) => { e.preventDefault(); scrollTo('home'); }} className="hover:text-[var(--text-primary)] transition-colors">
               Home
-            </button>
-            <button onClick={() => scrollTo('about')} className="hover:text-[var(--text-primary)] transition-colors">
+            </a>
+            <a href="#about" onClick={(e) => { e.preventDefault(); scrollTo('about'); }} className="hover:text-[var(--text-primary)] transition-colors">
               About
-            </button>
-            <button onClick={() => scrollTo('projects')} className="hover:text-[var(--text-primary)] transition-colors">
+            </a>
+            <a href="#projects" onClick={(e) => { e.preventDefault(); scrollTo('projects'); }} className="hover:text-[var(--text-primary)] transition-colors">
               Projects
-            </button>
-            <button onClick={() => scrollTo('experience')} className="hover:text-[var(--text-primary)] transition-colors">
+            </a>
+            <a href="#experience" onClick={(e) => { e.preventDefault(); scrollTo('experience'); }} className="hover:text-[var(--text-primary)] transition-colors">
               Experience
-            </button>
-            <button onClick={() => scrollTo('certificates')} className="hover:text-[var(--text-primary)] transition-colors">
+            </a>
+            <a href="#certificates" onClick={(e) => { e.preventDefault(); scrollTo('certificates'); }} className="hover:text-[var(--text-primary)] transition-colors">
               Certificates
-            </button>
-            <button onClick={() => scrollTo('skills')} className="hover:text-[var(--text-primary)] transition-colors">
+            </a>
+            <a href="#skills" onClick={(e) => { e.preventDefault(); scrollTo('skills'); }} className="hover:text-[var(--text-primary)] transition-colors">
               Skills
-            </button>
-            <button onClick={() => scrollTo('contact')} className="hover:text-[var(--text-primary)] transition-colors">
+            </a>
+            <a href="#contact" onClick={(e) => { e.preventDefault(); scrollTo('contact'); }} className="hover:text-[var(--text-primary)] transition-colors">
               Contact
-            </button>
-          </div>
+            </a>
+          </nav>
         </div>
 
         {/* Bottom Footer Row: Meta & Back to top */}

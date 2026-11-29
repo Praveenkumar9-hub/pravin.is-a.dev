@@ -113,7 +113,6 @@ export const GdgLogo: React.FC<ProviderLogoProps> = ({ className = '', size = 26
     alt="GDG on Campus"
     width={size}
     height={size}
-    loading="lazy"
     decoding="async"
     style={{ width: size, height: size }}
     className={`object-contain shrink-0 ${className}`}
@@ -127,7 +126,6 @@ export const GoogleCloudArcadeLogo: React.FC<ProviderLogoProps> = ({ className =
     alt="Google Cloud Arcade"
     width={size}
     height={size}
-    loading="lazy"
     decoding="async"
     style={{ width: size, height: size }}
     className={`object-contain shrink-0 ${className}`}
@@ -139,8 +137,8 @@ export const YuvaInternLogo: React.FC<ProviderLogoProps> = ({ className = '', si
   <img
     src="/images/yuva-intern-logo.png"
     alt="Yuva Intern"
+    width={Math.round(size * 2)}
     height={size}
-    loading="lazy"
     decoding="async"
     style={{ height: size, width: 'auto' }}
     className={`object-contain shrink-0 rounded-md bg-white/95 px-1.5 py-0.5 ${className}`}
