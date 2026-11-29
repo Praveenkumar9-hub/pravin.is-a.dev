@@ -28,7 +28,7 @@ export const App: React.FC = () => {
         color: 'var(--text-primary)',
         minHeight: '100vh',
       }}
-      className="flex flex-col font-sans relative overflow-x-hidden"
+      className="flex flex-col font-sans relative overflow-x-clip"
     >
       {/* 1. Subtle Ambient Modern Background */}
       <ModernBackground />

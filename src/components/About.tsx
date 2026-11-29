@@ -132,7 +132,7 @@ export const About: React.FC<AboutProps> = ({ onOpenResume }) => {
                 <a
                   href={`${import.meta.env.BASE_URL}Praveen_resume.pdf`}
                   download="Praveen_resume.pdf"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-[var(--text-secondary)] hover:text-white bg-[var(--surface)] hover:bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--neon-cyan)] transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--surface)] hover:bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--neon-cyan)] transition-all cursor-pointer"
                   title="Download Praveen_resume.pdf"
                 >
                   <Download className="w-3.5 h-3.5 text-[var(--neon-cyan)]" />

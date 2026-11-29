@@ -83,9 +83,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
   }, []);
 
   const scrollTo = useCallback((id: string) => {
+    const wasOpen = mobileMenuOpen;
     setMobileMenuOpen(false);
     setActiveTab(id);
-    requestAnimationFrame(() => {
+
+    const performScroll = () => {
       const el = document.getElementById(id);
       if (!el) {
         if (id === 'home') {
@@ -93,10 +95,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
         }
         return;
       }
-      const offset = el.getBoundingClientRect().top + window.pageYOffset - 80;
-      window.scrollTo({ top: offset, behavior: 'smooth' });
-    });
-  }, []);
+      const offset = el.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top: Math.max(0, offset), behavior: 'smooth' });
+    };
+
+    if (wasOpen) {
+      setTimeout(performScroll, 180);
+    } else {
+      requestAnimationFrame(performScroll);
+    }
+  }, [mobileMenuOpen]);
 
   return (
     <header
@@ -186,7 +194,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
           {onOpenResume && (
             <button
               onClick={onOpenResume}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-sans text-xs font-semibold text-[var(--text-primary)] hover:text-white bg-[var(--surface)] hover:bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--electric-blue)] transition-all cursor-pointer shadow-sm hover:shadow-[0_0_12px_-2px_rgba(88,101,242,0.4)]"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-sans text-xs font-semibold text-[var(--text-primary)] hover:text-[var(--electric-blue)] bg-[var(--surface)] hover:bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--electric-blue)] transition-all cursor-pointer shadow-sm hover:shadow-[0_0_12px_-2px_rgba(88,101,242,0.4)]"
               title="View / Download Resume"
             >
               <FileText className="w-3.5 h-3.5 text-[var(--electric-blue)]" />

@@ -77,19 +77,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4 }}
-                className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full w-fit"
-                style={{
-                  background: 'rgba(18, 24, 41, 0.75)',
-                  border: '1px solid rgba(0, 240, 255, 0.25)',
-                  boxShadow: '0 0 20px -3px rgba(0, 240, 255, 0.2)',
-                  backdropFilter: 'blur(8px)',
-                }}
+                className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full w-fit bg-[var(--surface)]/90 border border-[var(--border)] shadow-sm backdrop-blur-md"
               >
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--green)] opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--green)]" />
                 </span>
-                <span className="font-mono text-xs font-semibold text-[var(--text-secondary)]">
+                <span className="font-mono text-xs font-semibold text-[var(--text-primary)]">
                   AVAILABLE FOR INTERNSHIPS
                 </span>
               </motion.div>
@@ -170,7 +164,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               {onOpenResume && (
                 <button
                   onClick={onOpenResume}
-                  className="px-5 py-2.5 rounded-xl font-sans text-xs sm:text-sm font-bold text-white bg-[var(--surface)] hover:bg-[var(--secondary)] border border-[var(--electric-blue)] hover:shadow-[0_0_15px_-3px_rgba(88,101,242,0.4)] active:scale-95 transition-all duration-200 cursor-pointer flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-xl font-sans text-xs sm:text-sm font-bold text-[var(--text-primary)] bg-[var(--surface)] hover:bg-[var(--secondary)] border border-[var(--electric-blue)] hover:shadow-[0_0_15px_-3px_rgba(88,101,242,0.4)] active:scale-95 transition-all duration-200 cursor-pointer flex items-center gap-2"
                 >
                   <FileText className="w-4 h-4 text-[var(--electric-blue)]" />
                   <span>View Resume</span>
@@ -179,7 +173,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
 
               <button
                 onClick={() => scrollTo('contact')}
-                className="px-5 py-2.5 rounded-xl font-sans text-xs sm:text-sm font-semibold text-[var(--text-secondary)] hover:text-white bg-[var(--surface)] hover:bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--neon-cyan)] active:scale-95 transition-all duration-200 cursor-pointer flex items-center gap-2"
+                className="px-5 py-2.5 rounded-xl font-sans text-xs sm:text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--surface)] hover:bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--neon-cyan)] active:scale-95 transition-all duration-200 cursor-pointer flex items-center gap-2"
               >
                 <span>Get In Touch</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -191,7 +185,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                   href="https://github.com/Praveenkumar9-hub"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl text-[var(--text-secondary)] hover:text-white hover:bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--neon-cyan)] transition-all"
+                  className="p-2.5 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--neon-cyan)] transition-all"
                   title="GitHub Profile"
                   aria-label="GitHub Profile"
                 >

@@ -104,7 +104,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
       {/* Typography: praveen.exe in one seamless locked typographic unit */}
       <div className="flex items-center gap-1.5 leading-none">
-        <span className="font-space font-bold tracking-tight text-base sm:text-lg text-[var(--text-primary)] group-hover:text-white transition-colors">
+        <span className="font-space font-bold tracking-tight text-base sm:text-lg text-[var(--text-primary)] group-hover:text-[var(--electric-blue)] transition-colors">
           praveen<span className="font-mono font-bold text-[var(--neon-cyan)]">.exe</span>
         </span>
 
