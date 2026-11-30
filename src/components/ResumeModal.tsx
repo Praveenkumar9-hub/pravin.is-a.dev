@@ -64,31 +64,34 @@ TECHNICAL SKILLS
 - Cybersecurity: Cybersecurity fundamentals, information security, cryptography fundamentals, security risk awareness
 - Systems & Networking: Linux, Windows, computer networking fundamentals, command-line environments
 - Programming: Python, C programming fundamentals
-- Cloud & Tools: AWS fundamentals, Oracle VirtualBox, Ubuntu, Kali Linux
+- Cloud & Tools: AWS fundamentals, GCP exposure, Oracle VirtualBox, Ubuntu, Kali Linux
+
+EXPERIENCE & ACTIVITIES
+- Community Member — Learn with Community | GDG on Campus, UVCE (Oct 2026 – Nov 2026): Participated in the community learning initiative and collaborative peer knowledge-sharing.
+- Participant — Google Cloud Facilitator Program 2026 (Jul 2026 – Sep 2026): Selected participant in the Google Cloud Arcade Facilitator Program 2026, gaining hands-on exposure to Google Cloud learning activities.
+- Virtual Data Science with Python Trainee | Yuva Intern by Henry Harvin (Jul 2026 – Sep 2026): Worked on practical data science tasks and Python projects; received an internship completion certificate.
 
 SELECTED ACADEMIC PROJECTS
-- AI-Based Network Attack Forecasting: Academic project exploring the use of AI/ML concepts to identify patterns associated with potential network attacks.
-- Fake Social Media Account Detection: Academic project focused on identifying suspicious or inauthentic social media profiles using data-driven techniques.
-- Online Payment Fraud Detection Using AI: Academic project investigating AI-based approaches for recognizing potentially fraudulent online payment activity.
-- Smart Bharat AI: Academic project exploring an AI-based solution concept for a real-world problem.
-- Hospital Management System: Academic software project focused on organizing and managing hospital-related information and workflows.
+- AI-Based Network Attack Forecasting: Exploring AI/ML concepts to identify patterns associated with potential network attacks.
+- Fake Social Media Account Detection: Identifying suspicious or inauthentic profiles using data-driven techniques.
+- Online Payment Fraud Detection Using AI: Investigating AI-based approaches for recognizing potentially fraudulent payment activity.
+- Smart Bharat AI: Exploring an AI-based solution concept for a real-world problem.
+- Hospital Management System: Software project focused on organizing hospital-related information and workflows.
 
 CERTIFICATIONS & LEARNING
-• Google — Foundations of Cybersecurity
-• Google — Play It Safe: Manage Security Risks
+• Google — Foundations of Cybersecurity; Play It Safe: Manage Security Risks
 • Cisco Networking Academy — Introduction to Cybersecurity
-• Infosys Springboard — Fundamentals of Cryptography
-• Infosys Springboard — Foundations of Cybersecurity
-• Infosys Springboard — Fundamentals of Information Security
+• Infosys Springboard — Fundamentals of Cryptography; Foundations of Cybersecurity; Fundamentals of Information Security
 • Ethnotech Academy — Python Programming I & II with Linux
 
-ACTIVITIES & PARTICIPATION
-Learn with Community — GDG on Campus, UVCE: Participated in the community learning initiative. Interested in collaborative learning, technical communities and peer knowledge-sharing.
-
 EDUCATION
-B.E. — Electronics & Communication Engineering (Expected 2028)
+B.E. — Electronics & Communication Engineering (Oct 2024 – Oct 2028)
 East West Institute of Technology (EWIT), Bengaluru
-Autonomous institution affiliated with Visvesvaraya Technological University (VTU)`;
+Pre-University (PCMB) (Jun 2022 – Mar 2024) — Karnataka School Examination and Assessment Board (KSEAB) | 87%
+High School: Central Board of Secondary Education (CBSE)
+
+LANGUAGES
+English • Marathi • Kannada • Hindi`;
 
     navigator.clipboard.writeText(resumeText);
     setCopiedText(true);
@@ -320,7 +323,7 @@ Autonomous institution affiliated with Visvesvaraya Technological University (VT
                         </div>
                         <div>
                           <span className="text-[var(--text-primary)] font-medium">Programming & Cloud: </span>
-                          <span className="text-[var(--text-secondary)]">Python, C, AWS fundamentals, Oracle VirtualBox, Kali Linux</span>
+                          <span className="text-[var(--text-secondary)]">Python, C, AWS fundamentals, GCP exposure, Oracle VirtualBox, Kali Linux</span>
                         </div>
                       </div>
                     </div>
