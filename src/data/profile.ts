@@ -1,52 +1,48 @@
 export const PROFILE_DATA = {
   name: 'Praveenkumar Mokashi',
   preferredName: 'Praveen',
-  role: 'ECE Student / Developer / Cybersecurity Enthusiast',
-  specialization: 'Aspiring Cybersecurity & Cloud Security Professional',
-  institution: 'East West Institute of Technology (EWIT)',
+  brand: 'praveen.exe',
+  role: 'ECE Undergraduate · Cybersecurity & Cloud Security Enthusiast',
+  careerDirection: 'Cloud Security Engineer',
+  institution: 'East West Institute of Technology (EWIT), Bengaluru',
   degree: 'Bachelor of Engineering (B.E.) in Electronics & Communication Engineering',
-  expectedGraduation: '2028',
-  
+  batch: '2024–2028',
+  location: 'Bengaluru, India',
+
   socials: {
     github: 'https://github.com/Praveenkumar9-hub',
-    linkedin: 'https://www.linkedin.com/in/try-to-hack-praveen/',
+    linkedin: 'https://linkedin.com/in/try-to-hack-praveen/',
     email: 'thepraveenm09@gmail.com',
   },
 
-  bio: 'Electronics and Communication Engineering student interested in cybersecurity, cloud security, Linux, programming and information security. Building technical foundations through structured learning, academic projects and practical experimentation.',
+  interests: [
+    'Cybersecurity',
+    'Cloud Security',
+    'Linux',
+    'Python',
+    'C Programming',
+    'Cloud Infrastructure',
+    'Networking',
+    'DevSecOps',
+  ],
+
+  bio: 'Electronics and Communication Engineering (2024–2028) undergraduate at East West Institute of Technology, Bengaluru, focused on cybersecurity, cloud security, Linux systems, networking, Python, and C programming. Building technical foundations toward a Cloud Security Engineer path through hands-on projects, labs, and verified coursework.',
 
   stats: [
     {
-      label: 'Course Completions',
-      value: '08',
-      subtext: 'Google, Cisco, Infosys & Ethnotech',
-      icon: 'Award',
-      borderTone: 'cyan',
-    },
-    {
-      label: 'Verified Projects',
+      label: 'Verified Certificates',
       value: '06',
-      subtext: 'Security, AI & Systems Development',
-      icon: 'FolderCode',
-      borderTone: 'cyan',
+      subtext: 'Google, Cisco, Infosys & Ethnotech',
     },
     {
-      label: 'Expected Graduation',
-      value: '2028',
-      subtext: 'East West Institute of Technology',
-      icon: 'GraduationCap',
-      borderTone: 'mint',
+      label: 'Engineering Projects',
+      value: '06',
+      subtext: 'SIH Security AI, C/Linux & Web',
+    },
+    {
+      label: 'B.E. ECE Batch',
+      value: '2024–2028',
+      subtext: 'EWIT, Bengaluru',
     },
   ],
-
-  systemSpecs: {
-    hostname: 'cyber-workspace',
-    user: 'praveen',
-    os: 'Cyberfunk Workstation v3.0',
-    kernel: 'Linux POSIX Environment',
-    shell: '/bin/bash',
-    uptime: 'SYS_ACTIVE',
-    securityStatus: 'ACTIVE / SECURED',
-    encryption: 'ChaCha20-Poly1305 / TLS 1.3',
-  },
 };

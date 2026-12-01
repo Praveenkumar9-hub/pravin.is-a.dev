@@ -1,68 +1,63 @@
 import React, { useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { ModernBackground } from './components/ModernBackground';
+import { BootSplash } from './components/BootSplash';
+import { CustomCursor } from './components/CustomCursor';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
-import { Projects } from './components/Projects';
-import { Journey } from './components/Journey';
 import { Skills } from './components/Skills';
+import { Projects } from './components/Projects';
+import { CertificatesGallery } from './components/CertificatesGallery';
+import { Journey } from './components/Journey';
+import { LiveActivitySystem } from './components/LiveActivitySystem';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ResumeModal } from './components/ResumeModal';
+import { SectionSeparator } from './components/common/MotionPrimitives';
 
 export const App: React.FC = () => {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
 
-  const handleOpenResume = () => {
-    setIsResumeOpen(true);
-  };
-
-  const handleCloseResume = () => {
-    setIsResumeOpen(false);
-  };
-
   return (
-    <div
-      style={{
-        backgroundColor: 'var(--bg)',
-        color: 'var(--text-primary)',
-        minHeight: '100vh',
-      }}
-      className="flex flex-col font-sans relative overflow-x-clip"
-    >
-      {/* 1. Subtle Ambient Modern Background */}
-      <ModernBackground />
+    <MotionConfig reducedMotion="user">
+      <div
+        style={{
+          backgroundColor: 'var(--bg)',
+          color: 'var(--text-primary)',
+          minHeight: '100vh',
+        }}
+        className="flex flex-col font-sans relative overflow-x-clip"
+      >
+        <BootSplash onComplete={() => {}} />
+        <CustomCursor />
+        <ModernBackground />
 
-      {/* 2. Top Navigation Bar (with Active Tabs, Resume Button & Smooth Scroll) */}
-      <Navbar onOpenResume={handleOpenResume} />
+        <Navbar onOpenResume={() => setIsResumeOpen(true)} />
 
-      {/* 3. Main Continuous Scrolling Content */}
-      <main className="flex-1 relative z-10 w-full flex flex-col">
-        {/* Hero Section (#home) */}
-        <Hero onOpenResume={handleOpenResume} />
+        <main className="flex-1 relative z-10 w-full flex flex-col">
+          <Hero onOpenResume={() => setIsResumeOpen(true)} />
+          <SectionSeparator />
+          <About onOpenResume={() => setIsResumeOpen(true)} />
+          <SectionSeparator />
+          <Journey />
+          <SectionSeparator />
+          <Projects />
+          <SectionSeparator />
+          <CertificatesGallery />
+          <SectionSeparator />
+          <Skills />
+          <SectionSeparator />
+          <LiveActivitySystem />
+          <SectionSeparator />
+          <Contact />
+        </main>
 
-        {/* About Section (#about) */}
-        <About onOpenResume={handleOpenResume} />
+        <Footer />
 
-        {/* Projects Section (#projects) */}
-        <Projects />
-
-        {/* Experience & Certifications Sections (#experience & #certificates) */}
-        <Journey />
-
-        {/* Skills & Tech Stack Section (#skills) */}
-        <Skills />
-
-        {/* Contact & Transmission Section (#contact) */}
-        <Contact />
-      </main>
-
-      {/* 4. Professional Modern Footer */}
-      <Footer />
-
-      {/* 5. Interactive Resume Viewer & Download Modal */}
-      <ResumeModal isOpen={isResumeOpen} onClose={handleCloseResume} />
-    </div>
+        <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
+      </div>
+    </MotionConfig>
   );
 };
 

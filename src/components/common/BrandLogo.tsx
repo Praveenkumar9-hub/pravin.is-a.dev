@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 
 export type BrandLogoVariant = 'symbol' | 'horizontal' | 'compact' | 'monochrome';
 
@@ -35,7 +35,6 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   variant = 'horizontal',
   size = 'md',
   className = '',
-  color,
   showTag = false,
   tagText = 'NODE',
 }) => {
@@ -48,11 +47,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       ? 34
       : 28;
 
-  if (variant === 'symbol') {
-    return <BrandSymbol size={pixelSize} className={className} />;
-  }
-
-  if (variant === 'compact') {
+  if (variant === 'symbol' || variant === 'compact') {
     return (
       <div
         className={`inline-flex items-center select-none ${className}`}
@@ -71,7 +66,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         role="img"
         aria-label="praveen.exe logo"
       >
-        <BrandSymbol size={pixelSize} monochrome color={color || 'currentColor'} />
+        <BrandSymbol size={pixelSize} />
         <span
           className="font-space font-extrabold tracking-tight leading-none text-left"
           style={{ fontSize: pixelSize * 0.72 }}
@@ -82,7 +77,6 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
     );
   }
 
-  // Default: 'horizontal' (Sleek, seamless, zero awkward gaps)
   return (
     <motion.div
       whileHover={{ scale: 1.02 }}
@@ -91,7 +85,6 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       role="img"
       aria-label="praveen.exe brand logo"
     >
-      {/* Logo Badge */}
       <div
         style={{
           width: pixelSize + 4,
@@ -102,7 +95,6 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         <BrandSymbol size={pixelSize + 4} className="rounded-none" />
       </div>
 
-      {/* Typography: praveen.exe in one seamless locked typographic unit */}
       <div className="flex items-center gap-1.5 leading-none">
         <span className="font-space font-bold tracking-tight text-base sm:text-lg text-[var(--text-primary)] group-hover:text-[var(--electric-blue)] transition-colors">
           praveen<span className="font-mono font-bold text-[var(--neon-cyan)]">.exe</span>

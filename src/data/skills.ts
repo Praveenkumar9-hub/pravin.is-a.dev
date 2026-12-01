@@ -1,68 +1,93 @@
-export interface SkillItem {
+export type SkillStatus = 'Demonstrated' | 'Learning';
+
+export interface TechSkillItem {
+  id: string;
   name: string;
-  status: 'demonstrated' | 'learning';
-  note?: string;
+  category: 'Core Stack' | 'Security & Cloud' | 'Engineering & Tools';
+  status: SkillStatus;
+  summary: string;
+  context: string;
 }
 
-export interface SkillCategory {
-  category: string;
-  description: string;
-  skills: SkillItem[];
-}
-
-export const SKILLS_DATA: SkillCategory[] = [
+export const SKILLS_DATA: TechSkillItem[] = [
   {
-    category: 'PROGRAMMING',
-    description: 'Core languages for procedural systems, automation, and algorithmic engineering.',
-    skills: [
-      { name: 'C', status: 'demonstrated', note: 'Hospital Management System (pointers, file handling, memory)' },
-      { name: 'Python', status: 'demonstrated', note: 'AI attack forecasting, Tkinter GUI, ML pipelines' },
-    ],
+    id: 'linux',
+    name: 'Linux',
+    category: 'Core Stack',
+    status: 'Demonstrated',
+    summary: 'Primary development environment, shell navigation, file permissions, and GCC builds.',
+    context: 'Ubuntu, Kali Linux & Ethnotech Linux coursework',
   },
   {
-    category: 'DEVELOPMENT',
-    description: 'Frontend web frameworks, typed application development, and relational databases.',
-    skills: [
-      { name: 'HTML/CSS', status: 'demonstrated', note: 'Semantic markup, Tailwind styling, modern layouts' },
-      { name: 'React', status: 'demonstrated', note: 'React 19 component trees, hooks, client-side routing' },
-      { name: 'TypeScript', status: 'demonstrated', note: 'Strict typing, interface definitions, full-stack safety' },
-      { name: 'MySQL', status: 'demonstrated', note: 'Student Portal relational schemas, indexing, CRUD transactions' },
-    ],
+    id: 'python',
+    name: 'Python',
+    category: 'Core Stack',
+    status: 'Demonstrated',
+    summary: 'Automation scripting, data science pipelines, Tkinter GUIs, and ML prototypes.',
+    context: 'Yuva Intern, SIH Forecasting & Student Portal',
   },
   {
-    category: 'SYSTEMS',
-    description: 'Operating system environments, POSIX terminal utilities, and version control.',
-    skills: [
-      { name: 'Linux', status: 'demonstrated', note: 'Primary development environment, shell commands, process trees' },
-      { name: 'Ubuntu', status: 'demonstrated', note: 'GCC compilation, package management, POSIX compliance' },
-      { name: 'Git', status: 'demonstrated', note: 'Branching, semantic commits, version control workflows' },
-      { name: 'GitHub', status: 'demonstrated', note: '8 public repositories, documentation, project tracking' },
-    ],
+    id: 'c-lang',
+    name: 'C',
+    category: 'Core Stack',
+    status: 'Demonstrated',
+    summary: 'Procedural systems programming, pointers, modular headers, and file I/O.',
+    context: 'Hospital Management System (ANSI C on Linux)',
   },
   {
-    category: 'SECURITY',
-    description: 'Defensive architecture, risk mitigation frameworks, and cryptographic fundamentals.',
-    skills: [
-      { name: 'Cybersecurity Fundamentals', status: 'demonstrated', note: 'Google & Cisco coursework: threat models, defense-in-depth' },
-      { name: 'Information Security', status: 'demonstrated', note: 'CIA Triad, access control models, security governance' },
-      { name: 'Cryptography', status: 'demonstrated', note: 'Infosys Springboard: symmetric/asymmetric ciphers, hashing, PKI' },
-    ],
+    id: 'cybersecurity',
+    name: 'Cybersecurity',
+    category: 'Security & Cloud',
+    status: 'Demonstrated',
+    summary: 'CIA Triad, risk management, NIST framework, threat modeling, and security hygiene.',
+    context: 'Google, Cisco & Infosys Springboard coursework',
   },
   {
-    category: 'CLOUD',
-    description: 'Cloud infrastructure concepts, threat surfaces, and identity governance.',
-    skills: [
-      { name: 'Cloud Computing Fundamentals', status: 'learning', note: 'Active exploration of cloud deployment architectures' },
-      { name: 'Cloud Security Learning', status: 'learning', note: 'Shared responsibility model, IAM policies, attack surfaces' },
-    ],
+    id: 'networking',
+    name: 'Networking',
+    category: 'Security & Cloud',
+    status: 'Demonstrated',
+    summary: 'Computer networking fundamentals, traffic telemetry analysis, and perimeter controls.',
+    context: 'Cisco Networking Academy & SIH Network Forecasting',
   },
   {
-    category: 'AI / ML',
-    description: 'Supervised predictive algorithms, temporal telemetry analysis, and anomaly modeling.',
-    skills: [
-      { name: 'Machine Learning Fundamentals', status: 'demonstrated', note: 'Data preprocessing, feature engineering, model evaluation' },
-      { name: 'Random Forest', status: 'demonstrated', note: 'Fake social media profile classification model' },
-      { name: 'Logistic Regression', status: 'learning', note: 'Supervised binary classification & risk score calibration' },
-    ],
+    id: 'cloud-computing',
+    name: 'Cloud Computing',
+    category: 'Security & Cloud',
+    status: 'Learning',
+    summary: 'Cloud infrastructure concepts, IAM governance, shared responsibility, and lab practice.',
+    context: 'Google Cloud Arcade Facilitator Program 2026',
+  },
+  {
+    id: 'aws',
+    name: 'AWS',
+    category: 'Security & Cloud',
+    status: 'Learning',
+    summary: 'Foundational AWS cloud architecture, identity concepts, and security exploration.',
+    context: 'Cloud Security Engineer learning track',
+  },
+  {
+    id: 'git-github',
+    name: 'Git & GitHub',
+    category: 'Engineering & Tools',
+    status: 'Demonstrated',
+    summary: 'Branching workflows, repository management, and GitHub Actions CI/CD deployment.',
+    context: 'Public repositories & portfolio deployment',
+  },
+  {
+    id: 'react-ts',
+    name: 'React & TypeScript',
+    category: 'Engineering & Tools',
+    status: 'Demonstrated',
+    summary: 'Component architecture, strict TypeScript interfaces, and responsive Tailwind UI.',
+    context: 'Smart Bharat AI & praveen.exe Portfolio',
+  },
+  {
+    id: 'mysql',
+    name: 'MySQL',
+    category: 'Engineering & Tools',
+    status: 'Demonstrated',
+    summary: 'Relational schema design, foreign keys, indexed tables, and CRUD transactions.',
+    context: 'Online Student Portal (Python + MySQL)',
   },
 ];

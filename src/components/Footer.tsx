@@ -33,7 +33,7 @@ export const Footer: React.FC = () => {
             <button
               onClick={scrollToTop}
               className="flex items-center gap-2 text-left cursor-pointer focus:outline-none"
-              aria-label="Praveen.exe homepage - Back to top"
+              aria-label="praveen.exe homepage - Back to top"
             >
               <BrandLogo variant="horizontal" size="md" />
             </button>
@@ -50,17 +50,20 @@ export const Footer: React.FC = () => {
             <a href="#about" onClick={(e) => { e.preventDefault(); scrollTo('about'); }} className="hover:text-[var(--text-primary)] transition-colors">
               About
             </a>
-            <a href="#projects" onClick={(e) => { e.preventDefault(); scrollTo('projects'); }} className="hover:text-[var(--text-primary)] transition-colors">
-              Projects
-            </a>
             <a href="#experience" onClick={(e) => { e.preventDefault(); scrollTo('experience'); }} className="hover:text-[var(--text-primary)] transition-colors">
               Experience
+            </a>
+            <a href="#projects" onClick={(e) => { e.preventDefault(); scrollTo('projects'); }} className="hover:text-[var(--text-primary)] transition-colors">
+              Projects
             </a>
             <a href="#certificates" onClick={(e) => { e.preventDefault(); scrollTo('certificates'); }} className="hover:text-[var(--text-primary)] transition-colors">
               Certificates
             </a>
             <a href="#skills" onClick={(e) => { e.preventDefault(); scrollTo('skills'); }} className="hover:text-[var(--text-primary)] transition-colors">
               Skills
+            </a>
+            <a href="#journey" onClick={(e) => { e.preventDefault(); scrollTo('journey'); }} className="hover:text-[var(--text-primary)] transition-colors">
+              Journey
             </a>
             <a href="#contact" onClick={(e) => { e.preventDefault(); scrollTo('contact'); }} className="hover:text-[var(--text-primary)] transition-colors">
               Contact

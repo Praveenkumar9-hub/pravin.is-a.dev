@@ -1,76 +1,168 @@
-import React from 'react';
-import { useTheme } from '../contexts/ThemeContext';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
+
+const FLOATING_NODES = [
+  { label: '0x4F', top: '16%', left: '8%', delay: 0 },
+  { label: 'TLS_1.3', top: '28%', left: '88%', delay: 1.2 },
+  { label: 'IAM', top: '62%', left: '6%', delay: 0.6 },
+  { label: 'SEC_OPS', top: '76%', left: '90%', delay: 1.8 },
+];
 
 export const ModernBackground: React.FC = () => {
-  const { theme } = useTheme();
+  const prefersReduced = useReducedMotion();
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [mousePos, setMousePos] = useState({ x: 50, y: 20 });
+  const { scrollYProgress } = useScroll();
+  const auraY = useTransform(scrollYProgress, [0, 1], [0, 140]);
+
+  useEffect(() => {
+    if (prefersReduced || typeof window === 'undefined') return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const isMobile = window.innerWidth < 768;
+    const count = isMobile ? 16 : 36;
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const nodes = Array.from({ length: count }, (_, i) => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      r: Math.random() * 1.4 + 0.9,
+      color: i % 2 === 0 ? '#00E5FF' : '#536DFF',
+    }));
+
+    const onResize = () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    };
+
+    const onMove = (e: MouseEvent) => {
+      setMousePos({
+        x: Math.round((e.clientX / window.innerWidth) * 100),
+        y: Math.round((e.clientY / window.innerHeight) * 100),
+      });
+    };
+
+    window.addEventListener('resize', onResize);
+    if (!isMobile) window.addEventListener('mousemove', onMove, { passive: true });
+
+    let rafId = 0;
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < 0 || n.x > width) n.vx *= -1;
+        if (n.y < 0 || n.y > height) n.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = n.color;
+        ctx.globalAlpha = 0.35;
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const d = Math.hypot(n.x - m.x, n.y - m.y);
+          if (d < 120) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
+            ctx.strokeStyle = n.color;
+            ctx.globalAlpha = (1 - d / 120) * 0.11;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      rafId = requestAnimationFrame(draw);
+    };
+
+    rafId = requestAnimationFrame(draw);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('mousemove', onMove);
+    };
+  }, [prefersReduced]);
 
   return (
-    <div
-      aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
-      style={{
-        background: theme === 'light' ? '#F4F7FC' : '#080B16',
-        transition: 'background 0.3s ease',
-      }}
-    >
-      {/* Ambient Top Light Beam */}
-      <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[550px] opacity-40 blur-[120px]"
-        style={{
-          background:
-            theme === 'light'
-              ? 'radial-gradient(ellipse at 50% 0%, rgba(88, 101, 242, 0.25), rgba(0, 229, 255, 0.15), transparent 70%)'
-              : 'radial-gradient(ellipse at 50% 0%, rgba(88, 101, 242, 0.35), rgba(0, 229, 255, 0.2), transparent 70%)',
-        }}
-      />
-
-      {/* Ambient Subtle Accent Glow on Left */}
-      <div
-        className="absolute top-[35%] -left-[10%] w-[500px] h-[500px] rounded-full opacity-25 blur-[140px]"
-        style={{
-          background:
-            theme === 'light'
-              ? 'rgba(0, 179, 204, 0.2)'
-              : 'rgba(0, 229, 255, 0.15)',
-        }}
-      />
-
-      {/* Ambient Subtle Accent Glow on Right */}
-      <div
-        className="absolute top-[65%] -right-[10%] w-[550px] h-[550px] rounded-full opacity-20 blur-[150px]"
-        style={{
-          background:
-            theme === 'light'
-              ? 'rgba(143, 82, 230, 0.18)'
-              : 'rgba(139, 92, 246, 0.16)',
-        }}
-      />
-
-      {/* Minimal Tech Grid Pattern */}
-      <div
-        className="absolute inset-0"
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+      {/* Slowly drifting precision cyber grid */}
+      <motion.div
+        animate={prefersReduced ? undefined : { y: [0, 48] }}
+        transition={
+          prefersReduced
+            ? undefined
+            : { duration: 14, repeat: Infinity, ease: 'linear' }
+        }
+        className="absolute -inset-y-12 inset-x-0 opacity-[0.045]"
         style={{
           backgroundImage:
-            theme === 'light'
-              ? 'radial-gradient(rgba(12, 16, 29, 0.08) 1px, transparent 1px)'
-              : 'radial-gradient(rgba(245, 247, 255, 0.06) 1px, transparent 1px)',
-          backgroundSize: '28px 28px',
-          maskImage: 'radial-gradient(ellipse at 50% 50%, black 50%, transparent 95%)',
-          WebkitMaskImage: 'radial-gradient(ellipse at 50% 50%, black 50%, transparent 95%)',
+            'linear-gradient(to right, var(--border-bright) 1px, transparent 1px), linear-gradient(to bottom, var(--border-bright) 1px, transparent 1px)',
+          backgroundSize: '48px 48px',
         }}
       />
 
-      {/* Subtle Infrastructure Laser Scan Beam */}
-      <div
-        className="absolute left-0 right-0 h-[1.5px] pointer-events-none opacity-20"
+      {/* Digital network particles & connection lines */}
+      {!prefersReduced && <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />}
+
+      {/* Subtle scanning horizontal laser */}
+      {!prefersReduced && (
+        <motion.div
+          animate={{ y: ['-10vh', '110vh'] }}
+          transition={{ duration: 11, repeat: Infinity, ease: 'linear' }}
+          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--neon-cyan)]/25 to-transparent"
+        />
+      )}
+
+      {/* Scroll-linked parallax ambient aura */}
+      <motion.div
         style={{
-          background: 'linear-gradient(90deg, transparent, var(--neon-cyan), var(--electric-blue), transparent)',
-          animation: 'scanLine 8s cubic-bezier(0.4, 0, 0.2, 1) infinite',
+          y: prefersReduced ? 0 : auraY,
+          background:
+            'radial-gradient(circle, rgba(0, 229, 255, 0.30) 0%, rgba(83, 109, 255, 0.22) 45%, transparent 75%)',
         }}
+        className="absolute -top-40 left-1/2 -translate-x-1/2 w-[920px] h-[520px] rounded-full blur-[140px] opacity-25"
       />
+
+      {/* Subtle floating HUD markers */}
+      {!prefersReduced &&
+        FLOATING_NODES.map((node) => (
+          <motion.span
+            key={node.label}
+            initial={{ opacity: 0.12 }}
+            animate={{ y: [-6, 6, -6], opacity: [0.12, 0.26, 0.12] }}
+            transition={{
+              duration: 6,
+              delay: node.delay,
+              repeat: Infinity,
+              ease: 'easeInOut',
+            }}
+            style={{ top: node.top, left: node.left }}
+            className="hidden lg:inline-block absolute font-mono text-[10px] tracking-widest text-[var(--neon-cyan)] select-none"
+          >
+            {node.label}
+          </motion.span>
+        ))}
+
+      {/* Subtle desktop pointer spotlight */}
+      {!prefersReduced && (
+        <div
+          className="hidden md:block absolute inset-0 transition-opacity duration-500"
+          style={{
+            background: `radial-gradient(540px circle at ${mousePos.x}% ${mousePos.y}%, rgba(0, 229, 255, 0.065), transparent 65%)`,
+          }}
+        />
+      )}
     </div>
   );
 };
 
 export default ModernBackground;
-

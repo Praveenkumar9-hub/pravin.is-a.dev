@@ -3,12 +3,36 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://pravin.is-a.dev/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://pravin.is-a.dev/images/praveenkumar-mokashi-profile-2026.png</image:loc>
-      <image:title>Praveenkumar Mokashi — ECE Student, Developer &amp; Cybersecurity Enthusiast</image:title>
+      <image:title>Praveenkumar Mokashi — ECE Undergraduate and Cloud Security Enthusiast</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pravin.is-a.dev/certificates/google-foundations-of-cybersecurity.jpg</image:loc>
+      <image:title>Google Foundations of Cybersecurity Certificate — Praveenkumar Mokashi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pravin.is-a.dev/certificates/google-play-it-safe-security-risks.jpg</image:loc>
+      <image:title>Google Play It Safe: Manage Security Risks Certificate — Praveenkumar Mokashi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pravin.is-a.dev/certificates/ethnotech-python-programming-linux.jpg</image:loc>
+      <image:title>Ethnotech Python Programming with Linux Certificate — Praveenkumar Mokashi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pravin.is-a.dev/certificates/ethnotech-python-programming-2-linux.jpg</image:loc>
+      <image:title>Ethnotech Python Programming II with Linux Certificate — Praveenkumar Mokashi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pravin.is-a.dev/certificates/infosys-fundamentals-of-information-security.jpg</image:loc>
+      <image:title>Infosys Springboard Fundamentals of Information Security Certificate — Praveenkumar Mokashi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pravin.is-a.dev/certificates/cisco-introduction-to-cybersecurity.png</image:loc>
+      <image:title>Cisco Introduction to Cybersecurity Badge — Praveenkumar Mokashi</image:title>
     </image:image>
   </url>
 </urlset>

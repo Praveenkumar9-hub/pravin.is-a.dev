@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Mail, Copy, Check, ExternalLink, Send, MessageSquare } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { GithubIcon, LinkedinIcon } from './common/SocialIcons';
 import { SpotlightCard } from './common/SpotlightCard';
+import { MagneticWrap } from './common/MotionPrimitives';
 
 const EMAIL_ADDRESS = 'thepraveenm09@gmail.com';
 const GITHUB_URL = 'https://github.com/Praveenkumar9-hub';
@@ -42,7 +43,7 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-20 border-t border-[var(--border)] relative">
+    <section id="contact" className="py-20 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <motion.div
@@ -97,14 +98,16 @@ export const Contact: React.FC = () => {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 pt-2">
-                  <a
-                    href={`mailto:${EMAIL_ADDRESS}`}
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-[var(--electric-blue)] hover:brightness-110 transition-all cursor-pointer shadow-xs"
-                  >
-                    <Mail className="w-3.5 h-3.5" />
-                    <span>Send Email</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
+                  <MagneticWrap strength={4} className="flex-1">
+                    <a
+                      href={`mailto:${EMAIL_ADDRESS}`}
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-[var(--electric-blue)] hover:brightness-110 transition-all cursor-pointer shadow-xs"
+                    >
+                      <Mail className="w-3.5 h-3.5" />
+                      <span>Send Email</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </MagneticWrap>
 
                   <button
                     onClick={handleCopyEmail}
