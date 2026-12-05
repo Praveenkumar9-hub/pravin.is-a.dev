@@ -33,7 +33,7 @@ export const Footer: React.FC = () => {
             <button
               onClick={scrollToTop}
               className="flex items-center gap-2 text-left cursor-pointer focus:outline-none"
-              aria-label="praveen.exe homepage - Back to top"
+              aria-label="Praveenkumar Mokashi homepage - Back to top"
             >
               <BrandLogo variant="horizontal" size="md" />
             </button>

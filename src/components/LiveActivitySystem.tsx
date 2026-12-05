@@ -104,7 +104,7 @@ export const LiveActivitySystem: React.FC = () => {
               </span>
             </div>
             <h2 className="font-space font-extrabold text-3xl sm:text-4xl text-[var(--text-primary)] m-0">
-              praveen.exe Workstation Telemetry
+              Praveenkumar Mokashi — Workstation Telemetry
             </h2>
             <p className="font-sans text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl m-0">
               Real-time local clock paired with verified portfolio inventory and a decorative OS waveform simulation.

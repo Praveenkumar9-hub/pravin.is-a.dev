@@ -128,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
             scrollTo('home');
           }}
           className="flex items-center gap-2 group cursor-pointer focus:outline-none"
-          aria-label="praveen.exe home"
+          aria-label="Praveenkumar Mokashi home"
         >
           <BrandLogo variant="horizontal" size="md" />
         </a>

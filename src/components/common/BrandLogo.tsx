@@ -52,7 +52,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       <div
         className={`inline-flex items-center select-none ${className}`}
         role="img"
-        aria-label="praveen.exe logo"
+        aria-label="Praveenkumar Mokashi logo"
       >
         <BrandSymbol size={pixelSize} />
       </div>
@@ -64,14 +64,14 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       <div
         className={`inline-flex items-center gap-2 select-none ${className}`}
         role="img"
-        aria-label="praveen.exe logo"
+        aria-label="Praveenkumar Mokashi logo"
       >
         <BrandSymbol size={pixelSize} />
         <span
           className="font-space font-extrabold tracking-tight leading-none text-left"
-          style={{ fontSize: pixelSize * 0.72 }}
+          style={{ fontSize: pixelSize * 0.64 }}
         >
-          praveen<span className="font-mono font-bold text-xs opacity-80">.exe</span>
+          Praveenkumar Mokashi
         </span>
       </div>
     );
@@ -83,7 +83,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       transition={{ type: 'spring', stiffness: 400, damping: 25 }}
       className={`inline-flex items-center gap-2.5 select-none group cursor-pointer ${className}`}
       role="img"
-      aria-label="praveen.exe brand logo"
+      aria-label="Praveenkumar Mokashi brand logo"
     >
       <div
         style={{
@@ -96,8 +96,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       </div>
 
       <div className="flex items-center gap-1.5 leading-none">
-        <span className="font-space font-bold tracking-tight text-base sm:text-lg text-[var(--text-primary)] group-hover:text-[var(--electric-blue)] transition-colors">
-          praveen<span className="font-mono font-bold text-[var(--neon-cyan)]">.exe</span>
+        <span className="font-space font-bold tracking-tight text-sm sm:text-base text-[var(--text-primary)] group-hover:text-[var(--electric-blue)] transition-colors">
+          Praveenkumar <span className="text-[var(--neon-cyan)]">Mokashi</span>
         </span>
 
         {showTag && (
