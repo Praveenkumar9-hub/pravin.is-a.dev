@@ -1,130 +1,126 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
-import { Briefcase, MapPin, Terminal } from 'lucide-react';
-import { TIMELINE_DATA } from '../data/timeline';
+import React from 'react';
+import { motion } from 'motion/react';
+import { GraduationCap, Briefcase, MapPin, Terminal } from 'lucide-react';
+import { EDUCATION_DATA, TIMELINE_DATA } from '../data/timeline';
 import { getProviderLogo } from './common/ProviderLogos';
 
 export const Journey: React.FC = () => {
-  const prefersReduced = useReducedMotion();
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start 80%', 'end 60%'],
-  });
-  const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
-
   return (
-    <section id="experience" className="py-20 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+    <section id="education" className="py-20 border-t border-[var(--border)] relative">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="flex flex-col gap-2 mb-12 text-left"
+          transition={{ duration: 0.35 }}
+          className="flex flex-col gap-2 mb-10 text-left"
         >
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[var(--violet)]" />
-            <span className="font-mono text-xs font-bold text-[var(--violet)] uppercase tracking-wider">
-              Verified Activity Log
-            </span>
-          </div>
-          <h2 className="font-space font-extrabold text-3xl sm:text-4xl text-[var(--text-primary)] m-0">
-            Experience &amp; Achievements
+          <span className="font-mono text-xs font-semibold text-[var(--emerald)] uppercase tracking-wider">
+            05 // Education
+          </span>
+          <h2 className="font-space font-bold text-2xl sm:text-3xl text-[var(--text-primary)] m-0">
+            Academic Timeline &amp; Activities
           </h2>
-          <p className="font-sans text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl mt-1 m-0">
-            Internships, developer community participation, cloud programs, and hackathon project coordination.
-          </p>
         </motion.div>
 
-        <div ref={containerRef} className="relative pl-6 sm:pl-8 flex flex-col gap-6 max-w-4xl text-left">
-          {/* Static base rail */}
-          <div
-            aria-hidden="true"
-            className="absolute left-0 top-2 bottom-2 w-px bg-[var(--border)]"
-          />
-
-          {/* Scroll-driven glowing timeline trace */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 text-left">
+          {/* Education Column */}
           <motion.div
-            aria-hidden="true"
-            style={{
-              scaleY: prefersReduced ? 1 : lineScale,
-              transformOrigin: 'top',
-            }}
-            className="absolute left-0 top-2 bottom-2 w-[2px] -ml-[0.5px] bg-gradient-to-b from-[var(--neon-cyan)] via-[var(--electric-blue)] to-[var(--violet)] shadow-[0_0_12px_rgba(0,229,255,0.5)]"
-          />
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.35 }}
+            className="lg:col-span-5"
+          >
+            <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] flex flex-col gap-4">
+              <div className="flex items-center gap-2.5">
+                <div className="w-10 h-10 rounded-xl bg-[var(--emerald-dim)] border border-[var(--emerald)]/30 flex items-center justify-center shrink-0">
+                  <GraduationCap className="w-5 h-5 text-[var(--emerald)]" />
+                </div>
+                <div>
+                  <span className="font-mono text-[11px] font-semibold text-[var(--emerald)] uppercase">
+                    Education
+                  </span>
+                  <div className="font-mono text-xs text-[var(--text-muted)]">
+                    {EDUCATION_DATA.duration}
+                  </div>
+                </div>
+              </div>
 
-          {TIMELINE_DATA.map((item, idx) => {
-            const orgLogo = getProviderLogo(item.organization, 26);
+              <div>
+                <h3 className="font-space font-bold text-lg text-[var(--text-primary)] m-0">
+                  {EDUCATION_DATA.degree}
+                </h3>
+                <p className="font-sans text-sm font-medium text-[var(--emerald-light)] mt-1 m-0">
+                  {EDUCATION_DATA.fullInstitution}
+                </p>
+              </div>
 
-            return (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, x: -14 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: idx * 0.07 }}
-                whileHover={{ x: 4 }}
-                className="relative p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--electric-blue)] transition-colors shadow-[var(--shadow-sm)] flex flex-col gap-3"
-              >
-                {/* Glowing timeline node */}
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-[30px] sm:-left-[38px] top-7 w-3 h-3 rounded-full bg-[var(--neon-cyan)] ring-4 ring-[var(--bg)] shadow-[0_0_10px_var(--neon-cyan)]"
-                />
+              <p className="font-sans text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed m-0">
+                {EDUCATION_DATA.description}
+              </p>
+            </div>
+          </motion.div>
 
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="flex items-start gap-3">
-                    <div className="p-2.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] flex items-center justify-center shrink-0">
-                      {orgLogo ? (
-                        orgLogo
-                      ) : item.type === 'project' ? (
-                        <Terminal className="w-5 h-5 text-[var(--neon-cyan)]" />
-                      ) : (
-                        <Briefcase className="w-5 h-5 text-[var(--electric-blue)]" />
-                      )}
-                    </div>
+          {/* Verified Activities Timeline */}
+          <div className="lg:col-span-7 relative pl-6 border-l border-[var(--border)] flex flex-col gap-5">
+            {TIMELINE_DATA.map((item, idx) => {
+              const orgLogo = getProviderLogo(item.organization, 22);
+              return (
+                <motion.div
+                  key={item.id}
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.3, delay: idx * 0.05 }}
+                  className="relative p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--emerald)]/50 transition-colors flex flex-col gap-2.5"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[29px] top-6 w-2.5 h-2.5 rounded-full bg-[var(--emerald)] ring-4 ring-[var(--bg)]"
+                  />
 
-                    <div>
-                      <h3 className="font-space font-bold text-base sm:text-lg text-[var(--text-primary)] m-0">
-                        {item.title}
-                      </h3>
-                      <div className="font-sans text-xs sm:text-sm font-medium text-[var(--electric-blue)] mt-0.5">
-                        {item.organization}
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="flex items-start gap-3">
+                      <div className="p-2 rounded-lg bg-[var(--secondary)] border border-[var(--border)] flex items-center justify-center shrink-0">
+                        {orgLogo ? (
+                          orgLogo
+                        ) : item.type === 'project' ? (
+                          <Terminal className="w-4 h-4 text-[var(--emerald)]" />
+                        ) : (
+                          <Briefcase className="w-4 h-4 text-[var(--emerald)]" />
+                        )}
+                      </div>
+                      <div>
+                        <h3 className="font-space font-bold text-sm sm:text-base text-[var(--text-primary)] m-0">
+                          {item.title}
+                        </h3>
+                        <div className="font-sans text-xs font-medium text-[var(--emerald-light)] mt-0.5">
+                          {item.organization}
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div className="flex flex-col sm:items-end gap-1">
-                    <span className="px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold bg-[var(--secondary)] text-[var(--text-secondary)] border border-[var(--border)]">
-                      {item.date}
-                    </span>
-                    {item.location && (
-                      <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[var(--text-muted)]">
-                        <MapPin className="w-3 h-3" />
-                        <span>{item.location}</span>
+                    <div className="flex flex-col sm:items-end gap-0.5">
+                      <span className="font-mono text-[11px] text-[var(--text-secondary)]">
+                        {item.date}
                       </span>
-                    )}
+                      {item.location && (
+                        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[var(--text-muted)]">
+                          <MapPin className="w-3 h-3" />
+                          <span>{item.location}</span>
+                        </span>
+                      )}
+                    </div>
                   </div>
-                </div>
 
-                <p className="font-sans text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed m-0">
-                  {item.description}
-                </p>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {item.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-2.5 py-0.5 rounded-md font-mono text-[10px] bg-[var(--secondary)] text-[var(--text-secondary)] border border-[var(--border)]"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            );
-          })}
+                  <p className="font-sans text-xs text-[var(--text-secondary)] leading-relaxed m-0">
+                    {item.description}
+                  </p>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

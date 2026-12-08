@@ -1,93 +1,96 @@
-export type SkillStatus = 'Demonstrated' | 'Learning';
-
-export interface TechSkillItem {
-  id: string;
+export interface SkillEntry {
   name: string;
-  category: 'Core Stack' | 'Security & Cloud' | 'Engineering & Tools';
-  status: SkillStatus;
-  summary: string;
-  context: string;
+  learning?: boolean;
+  note: string;
 }
 
-export const SKILLS_DATA: TechSkillItem[] = [
+export interface SkillGroup {
+  code: string;
+  category: 'CYBERSECURITY' | 'DEVSECOPS' | 'DEVELOPMENT' | 'INFRASTRUCTURE';
+  description: string;
+  items: SkillEntry[];
+}
+
+export const SKILLS_DATA: SkillGroup[] = [
   {
-    id: 'linux',
-    name: 'Linux',
-    category: 'Core Stack',
-    status: 'Demonstrated',
-    summary: 'Primary development environment, shell navigation, file permissions, and GCC builds.',
-    context: 'Ubuntu, Kali Linux & Ethnotech Linux coursework',
+    code: '01',
+    category: 'CYBERSECURITY',
+    description: 'Core security principles, risk frameworks, and defensive analysis.',
+    items: [
+      {
+        name: 'Cybersecurity Fundamentals',
+        note: 'Threat domains, security ethics, and defense-in-depth principles.',
+      },
+      {
+        name: 'Information Security',
+        note: 'CIA Triad, authentication models, and access control policies.',
+      },
+      {
+        name: 'Vulnerability Assessment',
+        learning: true,
+        note: 'Active learning in identifying and evaluating system security gaps.',
+      },
+    ],
   },
   {
-    id: 'python',
-    name: 'Python',
-    category: 'Core Stack',
-    status: 'Demonstrated',
-    summary: 'Automation scripting, data science pipelines, Tkinter GUIs, and ML prototypes.',
-    context: 'Yuva Intern, SIH Forecasting & Student Portal',
+    code: '02',
+    category: 'DEVSECOPS',
+    description: 'Integrating security practices into modern software delivery.',
+    items: [
+      {
+        name: 'DevSecOps Fundamentals',
+        learning: true,
+        note: 'Version control workflows with Git/GitHub and security-first delivery.',
+      },
+      {
+        name: 'Secure Development Concepts',
+        learning: true,
+        note: 'Input validation, least-privilege design, and secure coding habits.',
+      },
+      {
+        name: 'CI/CD Security Concepts',
+        learning: true,
+        note: 'Understanding automated build pipelines, dependency checks, and gates.',
+      },
+    ],
   },
   {
-    id: 'c-lang',
-    name: 'C',
-    category: 'Core Stack',
-    status: 'Demonstrated',
-    summary: 'Procedural systems programming, pointers, modular headers, and file I/O.',
-    context: 'Hospital Management System (ANSI C on Linux)',
+    code: '03',
+    category: 'DEVELOPMENT',
+    description: 'Programming languages and structured software engineering.',
+    items: [
+      {
+        name: 'Python',
+        note: 'Automation scripting, data workflows, Tkinter GUIs, and ML models.',
+      },
+      {
+        name: 'C',
+        note: 'Procedural programming, pointers, and file-based persistence.',
+      },
+      {
+        name: 'Programming Fundamentals',
+        note: 'Data structures, modular architecture, and problem solving.',
+      },
+    ],
   },
   {
-    id: 'cybersecurity',
-    name: 'Cybersecurity',
-    category: 'Security & Cloud',
-    status: 'Demonstrated',
-    summary: 'CIA Triad, risk management, NIST framework, threat modeling, and security hygiene.',
-    context: 'Google, Cisco & Infosys Springboard coursework',
-  },
-  {
-    id: 'networking',
-    name: 'Networking',
-    category: 'Security & Cloud',
-    status: 'Demonstrated',
-    summary: 'Computer networking fundamentals, traffic telemetry analysis, and perimeter controls.',
-    context: 'Cisco Networking Academy & SIH Network Forecasting',
-  },
-  {
-    id: 'cloud-computing',
-    name: 'Cloud Computing',
-    category: 'Security & Cloud',
-    status: 'Learning',
-    summary: 'Cloud infrastructure concepts, IAM governance, shared responsibility, and lab practice.',
-    context: 'Google Cloud Arcade Facilitator Program 2026',
-  },
-  {
-    id: 'aws',
-    name: 'AWS',
-    category: 'Security & Cloud',
-    status: 'Learning',
-    summary: 'Foundational AWS cloud architecture, identity concepts, and security exploration.',
-    context: 'Cloud Security Engineer learning track',
-  },
-  {
-    id: 'git-github',
-    name: 'Git & GitHub',
-    category: 'Engineering & Tools',
-    status: 'Demonstrated',
-    summary: 'Branching workflows, repository management, and GitHub Actions CI/CD deployment.',
-    context: 'Public repositories & portfolio deployment',
-  },
-  {
-    id: 'react-ts',
-    name: 'React & TypeScript',
-    category: 'Engineering & Tools',
-    status: 'Demonstrated',
-    summary: 'Component architecture, strict TypeScript interfaces, and responsive Tailwind UI.',
-    context: 'Smart Bharat AI & praveen.exe Portfolio',
-  },
-  {
-    id: 'mysql',
-    name: 'MySQL',
-    category: 'Engineering & Tools',
-    status: 'Demonstrated',
-    summary: 'Relational schema design, foreign keys, indexed tables, and CRUD transactions.',
-    context: 'Online Student Portal (Python + MySQL)',
+    code: '04',
+    category: 'INFRASTRUCTURE',
+    description: 'Operating systems, networking concepts, and cloud foundations.',
+    items: [
+      {
+        name: 'Linux',
+        note: 'Ubuntu & Kali Linux CLI, permissions, GCC compilation, and processes.',
+      },
+      {
+        name: 'Networking',
+        note: 'Computer networking fundamentals and network traffic telemetry.',
+      },
+      {
+        name: 'Cloud Security Fundamentals',
+        learning: true,
+        note: 'Cloud infrastructure concepts, IAM basics, and shared responsibility.',
+      },
+    ],
   },
 ];

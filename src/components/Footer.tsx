@@ -1,69 +1,60 @@
 import React from 'react';
-import { ArrowUp, Mail } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { BrandLogo } from './common/BrandLogo';
-import { GithubIcon, LinkedinIcon } from './common/SocialIcons';
-
-const CURRENT_YEAR = new Date().getFullYear();
+import { GitHubButton, LinkedInButton } from './common/BrandButtons';
+import { PROFILE_DATA } from '../data/profile';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
-    const offset = el.getBoundingClientRect().top + window.pageYOffset - 80;
-    window.scrollTo({ top: offset, behavior: 'smooth' });
+    const offset = el.getBoundingClientRect().top + window.scrollY - 76;
+    window.scrollTo({ top: Math.max(0, offset), behavior: 'smooth' });
   };
 
   return (
-    <footer
-      className="border-t border-[var(--border)] py-12 relative z-10 text-left"
-      style={{ background: 'var(--surface)' }}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-8">
-        {/* Top Footer Row: Brand, Nav & Socials */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-[var(--border)]">
-          {/* Brand Lockup */}
+    <footer className="border-t border-[var(--border)] py-10 relative z-10 text-left bg-[var(--secondary)]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col gap-6">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-[var(--border)]">
           <div className="flex flex-col gap-2">
             <button
+              type="button"
               onClick={scrollToTop}
-              className="flex items-center gap-2 text-left cursor-pointer focus:outline-none"
+              className="text-left cursor-pointer focus:outline-none"
               aria-label="Praveenkumar Mokashi homepage - Back to top"
             >
-              <BrandLogo variant="horizontal" size="md" />
+              <BrandLogo variant="horizontal" size="sm" />
             </button>
-            <p className="font-sans text-xs text-[var(--text-secondary)] m-0 max-w-sm">
-              Electronics &amp; Communication Engineering student, systems developer, and cybersecurity enthusiast at East West Institute of Technology.
+            <p className="font-sans text-xs text-[var(--text-secondary)] m-0 max-w-md">
+              Aspiring DevSecOps &amp; Cybersecurity Engineer &bull; B.E. Electronics and Communication Engineering (2024–2028) at EWIT, Bengaluru.
             </p>
           </div>
 
-          {/* Quick Nav Links */}
-          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-sans text-[var(--text-secondary)]">
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--text-secondary)]">
             <a href="#home" onClick={(e) => { e.preventDefault(); scrollTo('home'); }} className="hover:text-[var(--text-primary)] transition-colors">
               Home
             </a>
             <a href="#about" onClick={(e) => { e.preventDefault(); scrollTo('about'); }} className="hover:text-[var(--text-primary)] transition-colors">
               About
             </a>
-            <a href="#experience" onClick={(e) => { e.preventDefault(); scrollTo('experience'); }} className="hover:text-[var(--text-primary)] transition-colors">
-              Experience
+            <a href="#skills" onClick={(e) => { e.preventDefault(); scrollTo('skills'); }} className="hover:text-[var(--text-primary)] transition-colors">
+              Expertise
             </a>
             <a href="#projects" onClick={(e) => { e.preventDefault(); scrollTo('projects'); }} className="hover:text-[var(--text-primary)] transition-colors">
               Projects
             </a>
             <a href="#certificates" onClick={(e) => { e.preventDefault(); scrollTo('certificates'); }} className="hover:text-[var(--text-primary)] transition-colors">
-              Certificates
+              Certifications
             </a>
-            <a href="#skills" onClick={(e) => { e.preventDefault(); scrollTo('skills'); }} className="hover:text-[var(--text-primary)] transition-colors">
-              Skills
+            <a href="#education" onClick={(e) => { e.preventDefault(); scrollTo('education'); }} className="hover:text-[var(--text-primary)] transition-colors">
+              Education
             </a>
-            <a href="#journey" onClick={(e) => { e.preventDefault(); scrollTo('journey'); }} className="hover:text-[var(--text-primary)] transition-colors">
-              Journey
+            <a href="/about/" className="hover:text-[var(--text-primary)] transition-colors">
+              Profile Page
             </a>
             <a href="#contact" onClick={(e) => { e.preventDefault(); scrollTo('contact'); }} className="hover:text-[var(--text-primary)] transition-colors">
               Contact
@@ -71,50 +62,20 @@ export const Footer: React.FC = () => {
           </nav>
         </div>
 
-        {/* Bottom Footer Row: Meta & Back to top */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
-          <div className="flex flex-wrap items-center gap-2">
-            <span>© {CURRENT_YEAR} Praveenkumar Mokashi.</span>
-            <span>·</span>
-            <span>EWIT Bengaluru, Class of 2028</span>
-          </div>
+          <div>&copy; {new Date().getFullYear()} Praveenkumar Mokashi. All rights reserved.</div>
 
-          <div className="flex items-center gap-4">
-            <a
-              href="https://github.com/Praveenkumar9-hub"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-              aria-label="GitHub Profile"
-            >
-              <GithubIcon className="w-4 h-4" />
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/try-to-hack-praveen/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[var(--text-secondary)] hover:text-[var(--neon-cyan)] transition-colors"
-              aria-label="LinkedIn Profile"
-            >
-              <LinkedinIcon className="w-4 h-4" />
-            </a>
-
-            <a
-              href="mailto:thepraveenm09@gmail.com"
-              className="text-[var(--text-secondary)] hover:text-[var(--electric-blue)] transition-colors"
-              aria-label="Email Praveenkumar"
-            >
-              <Mail className="w-4 h-4" />
-            </a>
-
+          <div className="flex flex-wrap items-center gap-2.5">
+            <GitHubButton href={PROFILE_DATA.socials.github} label="GitHub" compact />
+            <LinkedInButton href={PROFILE_DATA.socials.linkedin} label="LinkedIn" compact />
             <button
+              type="button"
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--text-primary)] hover:border-[var(--electric-blue)] transition-all cursor-pointer font-sans text-xs ml-2"
-              title="Back to top"
+              className="min-h-[34px] inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--emerald)] transition-colors cursor-pointer"
+              aria-label="Back to top"
             >
-              <span>Back to Top</span>
-              <ArrowUp className="w-3.5 h-3.5" />
+              <span>Top</span>
+              <ArrowUp className="w-3 h-3" />
             </button>
           </div>
         </div>
@@ -122,5 +83,3 @@ export const Footer: React.FC = () => {
     </footer>
   );
 };
-
-export default Footer;

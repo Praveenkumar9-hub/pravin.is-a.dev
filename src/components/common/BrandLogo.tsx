@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'motion/react';
 
 export type BrandLogoVariant = 'symbol' | 'horizontal' | 'compact' | 'monochrome';
 
@@ -7,36 +6,29 @@ interface BrandLogoProps {
   variant?: BrandLogoVariant;
   size?: number | 'sm' | 'md' | 'lg';
   className?: string;
-  color?: string;
   showTag?: boolean;
   tagText?: string;
 }
 
-export const BrandSymbol: React.FC<{
-  size?: number;
-  className?: string;
-  color?: string;
-  monochrome?: boolean;
-}> = ({ size = 28, className = '' }) => {
-  return (
-    <img
-      src="/favicon.png"
-      alt=""
-      width={size}
-      height={size}
-      style={{ width: size, height: size }}
-      className={`shrink-0 object-cover rounded-md transition-transform ${className}`}
-      aria-hidden="true"
-    />
-  );
-};
+export const BrandSymbol: React.FC<{ size?: number; className?: string }> = ({
+  size = 28,
+  className = '',
+}) => (
+  <img
+    src="/favicon.png"
+    alt=""
+    width={size}
+    height={size}
+    style={{ width: size, height: size }}
+    className={`shrink-0 object-cover rounded-md ${className}`}
+    aria-hidden="true"
+  />
+);
 
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   variant = 'horizontal',
   size = 'md',
   className = '',
-  showTag = false,
-  tagText = 'NODE',
 }) => {
   const pixelSize =
     typeof size === 'number'
@@ -45,7 +37,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       ? 22
       : size === 'lg'
       ? 34
-      : 28;
+      : 26;
 
   if (variant === 'symbol' || variant === 'compact') {
     return (
@@ -59,54 +51,23 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
     );
   }
 
-  if (variant === 'monochrome') {
-    return (
-      <div
-        className={`inline-flex items-center gap-2 select-none ${className}`}
-        role="img"
-        aria-label="Praveenkumar Mokashi logo"
-      >
-        <BrandSymbol size={pixelSize} />
-        <span
-          className="font-space font-extrabold tracking-tight leading-none text-left"
-          style={{ fontSize: pixelSize * 0.64 }}
-        >
-          Praveenkumar Mokashi
-        </span>
-      </div>
-    );
-  }
-
   return (
-    <motion.div
-      whileHover={{ scale: 1.02 }}
-      transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-      className={`inline-flex items-center gap-2.5 select-none group cursor-pointer ${className}`}
+    <div
+      className={`inline-flex items-center gap-2.5 select-none group ${className}`}
       role="img"
-      aria-label="Praveenkumar Mokashi brand logo"
+      aria-label="Praveenkumar Mokashi"
     >
       <div
-        style={{
-          width: pixelSize + 4,
-          height: pixelSize + 4,
-        }}
-        className="rounded-lg flex items-center justify-center relative overflow-hidden bg-[var(--surface)] border border-[var(--border)] group-hover:border-[var(--neon-cyan)]/50 group-hover:shadow-[0_0_15px_-3px_rgba(0,240,255,0.4)] transition-all duration-300 shrink-0"
+        style={{ width: pixelSize + 4, height: pixelSize + 4 }}
+        className="rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--surface)] group-hover:border-[var(--emerald)] transition-colors shrink-0"
       >
         <BrandSymbol size={pixelSize + 4} className="rounded-none" />
       </div>
 
-      <div className="flex items-center gap-1.5 leading-none">
-        <span className="font-space font-bold tracking-tight text-sm sm:text-base text-[var(--text-primary)] group-hover:text-[var(--electric-blue)] transition-colors">
-          Praveenkumar <span className="text-[var(--neon-cyan)]">Mokashi</span>
-        </span>
-
-        {showTag && (
-          <span className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-[var(--surface)] text-[var(--neon-cyan)] border border-[var(--border)] font-semibold uppercase tracking-wider hidden lg:inline">
-            {tagText}
-          </span>
-        )}
-      </div>
-    </motion.div>
+      <span className="font-space font-bold tracking-tight text-sm sm:text-base text-[var(--text-primary)] group-hover:text-[var(--emerald-light)] transition-colors">
+        Praveenkumar Mokashi
+      </span>
+    </div>
   );
 };
 

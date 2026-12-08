@@ -1,9 +1,8 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { Menu, X, Sun, Moon, ArrowUpRight, FileText } from 'lucide-react';
-import { motion, AnimatePresence, useScroll } from 'motion/react';
+import { Menu, X, Sun, Moon, FileText } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
 import { useTheme } from '../contexts/ThemeContext';
 import { BrandLogo } from './common/BrandLogo';
-import { MagneticWrap } from './common/MotionPrimitives';
 
 interface NavItem {
   id: string;
@@ -13,11 +12,10 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
+  { id: 'skills', label: 'Expertise' },
   { id: 'projects', label: 'Projects' },
-  { id: 'certificates', label: 'Certificates' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'journey', label: 'Journey' },
+  { id: 'certificates', label: 'Certifications' },
+  { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -31,7 +29,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll();
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -86,7 +83,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
           if (id === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
           return;
         }
-        const offset = el.getBoundingClientRect().top + window.scrollY - 80;
+        const offset = el.getBoundingClientRect().top + window.scrollY - 76;
         window.scrollTo({ top: Math.max(0, offset), behavior: 'smooth' });
       };
 
@@ -102,45 +99,33 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
   return (
     <header
       ref={headerRef}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'py-2.5 backdrop-blur-xl border-b shadow-sm' : 'py-4 bg-transparent'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
+        isScrolled ? 'py-3 backdrop-blur-xl border-b shadow-sm' : 'py-4 bg-transparent'
       }`}
       style={{
         backgroundColor: isScrolled
           ? theme === 'light'
-            ? 'rgba(255, 255, 255, 0.90)'
-            : 'rgba(8, 11, 20, 0.88)'
+            ? 'rgba(246, 248, 247, 0.90)'
+            : 'rgba(9, 13, 11, 0.90)'
           : 'transparent',
         borderColor: isScrolled ? 'var(--border)' : 'transparent',
       }}
     >
-      {/* Scroll progress indicator */}
-      <motion.div
-        style={{ scaleX: scrollYProgress, transformOrigin: '0%' }}
-        className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[var(--neon-cyan)] via-[var(--electric-blue)] to-[var(--violet)] z-50 pointer-events-none"
-      />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
         <a
           href="#home"
           onClick={(e) => {
             e.preventDefault();
             scrollTo('home');
           }}
-          className="flex items-center gap-2 group cursor-pointer focus:outline-none"
-          aria-label="Praveenkumar Mokashi home"
+          className="flex items-center focus:outline-none rounded-lg"
+          aria-label="Praveenkumar Mokashi - Home"
         >
-          <BrandLogo variant="horizontal" size="md" />
+          <BrandLogo variant="horizontal" size="sm" />
         </a>
 
         {/* Desktop Nav */}
-        <nav
-          aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-1 p-1 rounded-full border border-[var(--border)] shadow-sm backdrop-blur-md"
-          style={{
-            background: theme === 'light' ? 'rgba(235, 241, 251, 0.8)' : 'rgba(21, 27, 43, 0.78)',
-          }}
-        >
+        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary navigation">
           {NAV_ITEMS.map((item) => {
             const isActive = activeTab === item.id;
             return (
@@ -151,46 +136,33 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                   e.preventDefault();
                   scrollTo(item.id);
                 }}
-                className={`relative px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                   isActive
-                    ? 'text-[var(--text-primary)] font-semibold'
+                    ? 'text-[var(--emerald-light)] bg-[var(--emerald-dim)]'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                {isActive && (
-                  <>
-                    <motion.div
-                      layoutId="activeNavPill"
-                      className="absolute inset-0 rounded-full border border-[var(--border)]"
-                      style={{
-                        background: theme === 'light' ? '#FFFFFF' : 'var(--cards)',
-                        boxShadow: '0 2px 8px -2px rgba(0, 229, 255, 0.25)',
-                      }}
-                      transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-                    />
-                    <motion.div
-                      layoutId="activeNavUnderline"
-                      className="absolute bottom-0.5 left-3 right-3 h-[2px] rounded-full bg-gradient-to-r from-[var(--neon-cyan)] to-[var(--electric-blue)]"
-                      transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-                    />
-                  </>
-                )}
-                <span className="relative z-10">{item.label}</span>
+                {item.label}
               </a>
             );
           })}
+          <a
+            href="/about/"
+            className="px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+          >
+            Profile
+          </a>
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           {onOpenResume && (
             <button
               type="button"
               onClick={onOpenResume}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-sans text-xs font-semibold text-[var(--text-primary)] hover:text-[var(--electric-blue)] bg-[var(--surface)] hover:bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--electric-blue)] transition-all cursor-pointer shadow-sm"
-              title="View / Download Resume"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-[var(--emerald)] to-[var(--emerald-secondary)] hover:brightness-110 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--emerald-light)]"
             >
-              <FileText className="w-3.5 h-3.5 text-[var(--electric-blue)]" />
+              <FileText className="w-3.5 h-3.5" />
               <span>Resume</span>
             </button>
           )}
@@ -198,77 +170,70 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
           <button
             type="button"
             onClick={toggleTheme}
-            className="p-2 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text-primary)] hover:border-[var(--neon-cyan)] transition-colors cursor-pointer"
-            title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
-            aria-label="Toggle theme"
+            className="p-2 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--emerald)] transition-colors cursor-pointer"
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
           >
-            {theme === 'light' ? (
-              <Moon className="w-4 h-4 text-[var(--electric-blue)]" />
-            ) : (
-              <Sun className="w-4 h-4 text-[#FFB800]" />
-            )}
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
-
-          <MagneticWrap strength={4}>
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollTo('contact');
-              }}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl font-sans text-xs font-semibold text-white cursor-pointer transition-all hover:brightness-110"
-              style={{
-                background: 'linear-gradient(135deg, var(--electric-blue), var(--violet))',
-                boxShadow: '0 4px 14px -3px rgba(88, 101, 242, 0.45)',
-              }}
-            >
-              <span>Get in Touch</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-          </MagneticWrap>
 
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden relative z-10 p-2 rounded-xl text-[var(--text-primary)] bg-[var(--surface)] border border-[var(--border)] cursor-pointer touch-manipulation"
-            aria-label="Toggle mobile menu"
+            className="lg:hidden p-2 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text-primary)] hover:border-[var(--emerald)] transition-colors cursor-pointer"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div
+          <motion.nav
             id="mobile-nav-drawer"
+            aria-label="Mobile navigation"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.22 }}
-            className="md:hidden border-b border-[var(--border)] bg-[var(--surface)] overflow-y-auto max-h-[calc(100dvh-4.5rem)]"
+            transition={{ duration: 0.2 }}
+            className="lg:hidden overflow-hidden border-t border-[var(--border)] mt-2"
+            style={{
+              backgroundColor:
+                theme === 'light' ? 'rgba(246, 248, 247, 0.98)' : 'rgba(9, 13, 11, 0.98)',
+            }}
           >
-            <nav aria-label="Mobile navigation" className="px-5 py-4 flex flex-col gap-1.5">
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollTo(item.id);
-                  }}
-                  className={`text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors touch-manipulation ${
-                    activeTab === item.id
-                      ? 'bg-[var(--accent-dim)] text-[var(--neon-cyan)] font-semibold'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                  }`}
-                >
-                  {item.label}
-                </a>
-              ))}
+            <div className="max-w-6xl mx-auto px-4 py-4 flex flex-col gap-1">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeTab === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollTo(item.id);
+                    }}
+                    className={`px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                      isActive
+                        ? 'text-[var(--emerald-light)] bg-[var(--emerald-dim)]'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+
+              <a
+                href="/about/"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2.5 rounded-xl text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              >
+                About Page (/about/)
+              </a>
 
               {onOpenResume && (
                 <button
@@ -277,14 +242,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                     setMobileMenuOpen(false);
                     onOpenResume();
                   }}
-                  className="mt-1 w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-[var(--electric-blue)] hover:bg-[var(--secondary)] flex items-center gap-2 border border-[var(--border)] cursor-pointer touch-manipulation"
+                  className="mt-2 px-3 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[var(--emerald)] to-[var(--emerald-secondary)] text-center cursor-pointer"
                 >
-                  <FileText className="w-4 h-4" />
-                  <span>View / Download Resume</span>
+                  Open Resume
                 </button>
               )}
-            </nav>
-          </motion.div>
+            </div>
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>

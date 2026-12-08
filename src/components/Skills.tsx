@@ -1,166 +1,91 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'motion/react';
-import {
-  Terminal,
-  Code2,
-  Cpu,
-  Shield,
-  Network,
-  Cloud,
-  Server,
-  GitBranch,
-  Database,
-  Layers,
-} from 'lucide-react';
-import { SKILLS_DATA, type TechSkillItem } from '../data/skills';
-import { TiltCard } from './common/MotionPrimitives';
+import { Shield, Code2, Server, GitBranch } from 'lucide-react';
+import { SKILLS_DATA, type SkillGroup } from '../data/skills';
 
-const CATEGORIES: Array<'All' | TechSkillItem['category']> = [
-  'All',
-  'Core Stack',
-  'Security & Cloud',
-  'Engineering & Tools',
-];
-
-const getSkillIcon = (id: string) => {
-  switch (id) {
-    case 'linux':
-      return Terminal;
-    case 'python':
-      return Code2;
-    case 'c-lang':
-      return Cpu;
-    case 'cybersecurity':
+const getCategoryIcon = (category: SkillGroup['category']) => {
+  switch (category) {
+    case 'CYBERSECURITY':
       return Shield;
-    case 'networking':
-      return Network;
-    case 'cloud-computing':
-      return Cloud;
-    case 'aws':
+    case 'DEVELOPMENT':
+      return Code2;
+    case 'INFRASTRUCTURE':
       return Server;
-    case 'git-github':
+    case 'DEVSECOPS':
       return GitBranch;
-    case 'mysql':
-      return Database;
-    default:
-      return Layers;
   }
 };
 
 export const Skills: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState<'All' | TechSkillItem['category']>('All');
-
-  const filtered =
-    selectedCategory === 'All'
-      ? SKILLS_DATA
-      : SKILLS_DATA.filter((s) => s.category === selectedCategory);
-
   return (
-    <section id="skills" className="py-20 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+    <section id="skills" className="py-20 border-t border-[var(--border)] relative">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 text-left">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 text-left"
+          transition={{ duration: 0.35 }}
+          className="flex flex-col gap-2 mb-10"
         >
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[var(--neon-cyan)]" />
-              <span className="font-mono text-xs font-bold text-[var(--neon-cyan)] uppercase tracking-wider">
-                Technical Capabilities
-              </span>
-            </div>
-            <h2 className="font-space font-extrabold text-3xl sm:text-4xl text-[var(--text-primary)] m-0">
-              Skills &amp; Stack
-            </h2>
-            <p className="font-sans text-sm sm:text-base text-[var(--text-secondary)] max-w-xl m-0">
-              Technologies and security fundamentals backed by coursework, academic builds, and hands-on practice.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-1.5 p-1 rounded-xl bg-[var(--surface)] border border-[var(--border)] w-fit">
-            {CATEGORIES.map((cat) => {
-              const active = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`relative px-3 py-1.5 rounded-lg font-sans text-xs font-semibold transition-colors cursor-pointer ${
-                    active ? 'text-white' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                  }`}
-                >
-                  {active && (
-                    <motion.div
-                      layoutId="skillsCategoryPill"
-                      className="absolute inset-0 rounded-lg bg-[var(--electric-blue)] shadow-sm"
-                      transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative z-10">{cat}</span>
-                </button>
-              );
-            })}
-          </div>
+          <span className="font-mono text-xs font-semibold text-[var(--emerald)] uppercase tracking-wider">
+            02 // Technical Expertise
+          </span>
+          <h2 className="font-space font-bold text-2xl sm:text-3xl text-[var(--text-primary)] m-0">
+            Skills &amp; Learning Domains
+          </h2>
+          <p className="font-sans text-sm text-[var(--text-secondary)] max-w-2xl m-0">
+            Core foundations across cybersecurity, DevSecOps concepts, systems programming, and Linux infrastructure.
+          </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filtered.map((skill, idx) => {
-            const Icon = getSkillIcon(skill.id);
-            const isDemonstrated = skill.status === 'Demonstrated';
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {SKILLS_DATA.map((group, idx) => {
+            const Icon = getCategoryIcon(group.category);
             return (
               <motion.div
-                key={skill.id}
-                layout
-                initial={{ opacity: 0, y: 14 }}
+                key={group.category}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: idx * 0.03 }}
-                className="h-full"
+                transition={{ duration: 0.35, delay: idx * 0.05 }}
+                className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--emerald)]/50 transition-colors flex flex-col gap-4"
               >
-                <TiltCard
-                  maxTilt={4}
-                  spotlightColor="rgba(0, 229, 255, 0.12)"
-                  className="group p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--neon-cyan)]/60 transition-colors text-left shadow-[var(--shadow-sm)]"
-                >
-                  <div className="flex flex-col gap-3">
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-[var(--secondary)] border border-[var(--border)] group-hover:border-[var(--neon-cyan)]/50 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105">
-                          <Icon className="w-5 h-5 text-[var(--neon-cyan)]" />
-                        </div>
-                        <div>
-                          <h3 className="font-space font-bold text-base text-[var(--text-primary)] m-0">
-                            {skill.name}
-                          </h3>
-                          <span className="font-mono text-[10px] text-[var(--text-muted)]">
-                            {skill.category}
-                          </span>
-                        </div>
-                      </div>
-
-                      <span
-                        className={`px-2 py-0.5 rounded-full font-mono text-[10px] font-bold border ${
-                          isDemonstrated
-                            ? 'bg-[var(--mint-dim)] text-[var(--green)] border-[var(--green)]/30'
-                            : 'bg-[var(--cyan-dim)] text-[var(--neon-cyan)] border-[var(--neon-cyan)]/30'
-                        }`}
-                      >
-                        {skill.status}
-                      </span>
-                    </div>
-
-                    <p className="font-sans text-xs text-[var(--text-secondary)] leading-relaxed m-0">
-                      {skill.summary}
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--emerald-dim)] border border-[var(--emerald)]/30 flex items-center justify-center shrink-0">
+                    <Icon className="w-5 h-5 text-[var(--emerald)]" />
+                  </div>
+                  <div>
+                    <h3 className="font-space font-bold text-base sm:text-lg text-[var(--text-primary)] m-0 capitalize">
+                      {group.category.toLowerCase()}
+                    </h3>
+                    <p className="font-sans text-xs text-[var(--text-secondary)] mt-0.5 m-0">
+                      {group.description}
                     </p>
                   </div>
+                </div>
 
-                  <div className="pt-2 mt-3 border-t border-[var(--border)] font-mono text-[10px] text-[var(--text-muted)]">
-                    {skill.context}
-                  </div>
-                </TiltCard>
+                <div className="flex flex-col gap-2.5 pt-1">
+                  {group.items.map((item) => (
+                    <div
+                      key={item.name}
+                      className="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)] flex flex-col gap-1"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-sans text-sm font-semibold text-[var(--text-primary)]">
+                          {item.name}
+                        </span>
+                        {item.learning && (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-[var(--emerald-dim)] text-[var(--emerald-light)] border border-[var(--emerald)]/30">
+                            Learning
+                          </span>
+                        )}
+                      </div>
+                      <p className="font-sans text-xs text-[var(--text-muted)] m-0 leading-relaxed">
+                        {item.note}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </motion.div>
             );
           })}
