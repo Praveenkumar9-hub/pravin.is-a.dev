@@ -67,7 +67,7 @@ export const CertificatesGallery: React.FC = () => {
           className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 text-left"
         >
           <div className="flex flex-col gap-2">
-            <span className="font-mono text-xs font-semibold text-[var(--emerald)] uppercase tracking-wider">
+            <span className="section-eyebrow">
               04 // Certifications
             </span>
             <h2 className="font-space font-bold text-2xl sm:text-3xl text-[var(--text-primary)] m-0">
@@ -88,7 +88,7 @@ export const CertificatesGallery: React.FC = () => {
                   }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-sans font-semibold transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[var(--emerald)] text-white'
+                      ? 'bg-[var(--emerald)] text-white shadow-sm'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -110,7 +110,7 @@ export const CertificatesGallery: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.3, delay: idx * 0.04 }}
-                className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--emerald)]/60 overflow-hidden flex flex-col justify-between transition-colors text-left"
+                className="rounded-2xl premium-card hover:-translate-y-1 overflow-hidden flex flex-col justify-between text-left"
               >
                 <div>
                   <button
@@ -162,7 +162,7 @@ export const CertificatesGallery: React.FC = () => {
                       href={cert.verifyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-[#10B981] to-[#059669] shadow-sm shadow-[#10B981]/20 hover:brightness-110 transition-all"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-[var(--emerald)] to-[var(--emerald-secondary)] shadow-sm shadow-[#06B6D4]/20 hover:brightness-110 transition-all"
                     >
                       <span>{cert.verifyLabel || 'Verify'}</span>
                       <ExternalLink className="w-3 h-3" />
@@ -171,7 +171,7 @@ export const CertificatesGallery: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setActiveIndex(idx)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-[var(--text-primary)] bg-[var(--surface)] border border-[var(--border)] hover:border-[#10B981] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-[var(--text-primary)] bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--emerald)] transition-colors cursor-pointer"
                     >
                       <span>View Scan</span>
                     </button>

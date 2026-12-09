@@ -19,7 +19,7 @@ export const About: React.FC<AboutProps> = ({ onOpenResume }) => {
           transition={{ duration: 0.35 }}
           className="flex flex-col gap-2 mb-10 text-left"
         >
-          <span className="font-mono text-xs font-semibold text-[var(--emerald)] uppercase tracking-wider">
+          <span className="section-eyebrow">
             01 // About
           </span>
           <h2 className="font-space font-bold text-2xl sm:text-3xl text-[var(--text-primary)] m-0">
@@ -33,7 +33,7 @@ export const About: React.FC<AboutProps> = ({ onOpenResume }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.35 }}
-            className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-[var(--surface)] border border-[var(--border)] flex flex-col justify-between gap-5"
+            className="lg:col-span-7 p-6 sm:p-8 rounded-2xl premium-card flex flex-col justify-between gap-5"
           >
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-2.5">
@@ -97,7 +97,7 @@ export const About: React.FC<AboutProps> = ({ onOpenResume }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.35, delay: 0.06 }}
-            className="lg:col-span-5 p-6 sm:p-8 rounded-2xl bg-[var(--surface)] border border-[var(--border)] flex flex-col gap-4"
+            className="lg:col-span-5 p-6 sm:p-8 rounded-2xl premium-card flex flex-col gap-4"
           >
             <div className="flex items-center gap-2.5">
               <Compass className="w-5 h-5 text-[var(--emerald)]" />

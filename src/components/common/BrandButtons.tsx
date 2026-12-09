@@ -9,10 +9,10 @@ interface SocialButtonProps {
 }
 
 export const primaryCtaClass =
-  'min-h-[42px] px-5 py-2.5 rounded-xl font-sans text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#10B981] to-[#059669] shadow-lg shadow-[#10B981]/20 hover:shadow-[#10B981]/35 hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer inline-flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]';
+  'min-h-[42px] px-5 py-2.5 rounded-xl font-sans text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[var(--emerald)] to-[var(--emerald-secondary)] shadow-lg shadow-[#06B6D4]/20 hover:shadow-[#06B6D4]/35 hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer inline-flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--emerald-light)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]';
 
 export const secondaryCtaClass =
-  'min-h-[42px] px-4 py-2.5 rounded-xl font-sans text-xs sm:text-sm font-semibold text-[var(--text-primary)] bg-[var(--surface)] border border-[var(--border)] hover:border-[#10B981] hover:-translate-y-0.5 active:translate-y-0 shadow-sm transition-all cursor-pointer inline-flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]';
+  'min-h-[42px] px-4 py-2.5 rounded-xl font-sans text-xs sm:text-sm font-semibold text-[var(--text-primary)] bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--emerald)] hover:-translate-y-0.5 active:translate-y-0 shadow-sm transition-all cursor-pointer inline-flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--emerald)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]';
 
 export const GitHubButton: React.FC<SocialButtonProps> = ({
   href,
@@ -25,7 +25,7 @@ export const GitHubButton: React.FC<SocialButtonProps> = ({
     target="_blank"
     rel="noopener noreferrer"
     aria-label={label}
-    className={`rounded-xl font-sans font-semibold text-white bg-[#24292F] hover:bg-[#2F363D] border border-[#3B434B] shadow-md shadow-black/25 hover:shadow-black/40 hover:-translate-y-0.5 active:translate-y-0 transition-all inline-flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] ${
+    className={`rounded-xl font-sans font-semibold text-white bg-[#24292F] hover:bg-[#2F363D] border border-[#3B434B] shadow-md shadow-black/25 hover:shadow-black/40 hover:-translate-y-0.5 active:translate-y-0 transition-all inline-flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--emerald)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] ${
       compact ? 'px-3 py-1.5 text-xs min-h-[34px]' : 'px-4 py-2.5 text-xs sm:text-sm min-h-[42px]'
     } ${className}`}
   >

@@ -24,7 +24,7 @@ export const Contact: React.FC = () => {
           transition={{ duration: 0.35 }}
           className="flex flex-col gap-2 mb-10"
         >
-          <span className="font-mono text-xs font-semibold text-[var(--emerald)] uppercase tracking-wider">
+          <span className="section-eyebrow">
             06 // Contact
           </span>
           <h2 className="font-space font-bold text-2xl sm:text-3xl text-[var(--text-primary)] m-0">
@@ -37,15 +37,20 @@ export const Contact: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {/* Email Card */}
-          <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--emerald)]/60 transition-colors flex flex-col justify-between gap-4">
-            <div className="flex flex-col gap-2">
-              <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[var(--emerald)]">
-                <Mail className="w-4 h-4" />
+          <div className="p-6 rounded-2xl premium-card flex flex-col justify-between gap-5">
+            <div className="flex flex-col gap-2.5">
+              <div className="inline-flex items-center gap-2.5 font-mono text-xs font-semibold text-[var(--emerald)]">
+                <span className="w-8 h-8 rounded-xl bg-[var(--emerald-dim)] border border-[var(--emerald)]/30 flex items-center justify-center shrink-0">
+                  <Mail className="w-4 h-4" />
+                </span>
                 <span>EMAIL</span>
               </div>
               <div className="font-space font-bold text-base text-[var(--text-primary)] break-all">
                 {PROFILE_DATA.socials.email}
               </div>
+              <p className="font-sans text-xs text-[var(--text-secondary)] m-0">
+                Direct inbox for internships, collaborations, and technical inquiries.
+              </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -80,10 +85,12 @@ export const Contact: React.FC = () => {
           </div>
 
           {/* GitHub Card */}
-          <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[#3B434B] transition-colors flex flex-col justify-between gap-4">
-            <div className="flex flex-col gap-2">
-              <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[var(--text-primary)]">
-                <GithubIcon className="w-4 h-4" />
+          <div className="p-6 rounded-2xl premium-card flex flex-col justify-between gap-5">
+            <div className="flex flex-col gap-2.5">
+              <div className="inline-flex items-center gap-2.5 font-mono text-xs font-semibold text-[var(--text-primary)]">
+                <span className="w-8 h-8 rounded-xl bg-[var(--secondary)] border border-[var(--border)] flex items-center justify-center shrink-0">
+                  <GithubIcon className="w-4 h-4" />
+                </span>
                 <span>GITHUB</span>
               </div>
               <div className="font-space font-bold text-base text-[var(--text-primary)]">
@@ -98,10 +105,12 @@ export const Contact: React.FC = () => {
           </div>
 
           {/* LinkedIn Card */}
-          <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[#0A66C2]/60 transition-colors flex flex-col justify-between gap-4">
-            <div className="flex flex-col gap-2">
-              <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#3898FF]">
-                <LinkedinIcon className="w-4 h-4" />
+          <div className="p-6 rounded-2xl premium-card flex flex-col justify-between gap-5">
+            <div className="flex flex-col gap-2.5">
+              <div className="inline-flex items-center gap-2.5 font-mono text-xs font-semibold text-[#3898FF]">
+                <span className="w-8 h-8 rounded-xl bg-[#0A66C2]/15 border border-[#0A66C2]/35 flex items-center justify-center shrink-0">
+                  <LinkedinIcon className="w-4 h-4" />
+                </span>
                 <span>LINKEDIN</span>
               </div>
               <div className="font-space font-bold text-base text-[var(--text-primary)]">

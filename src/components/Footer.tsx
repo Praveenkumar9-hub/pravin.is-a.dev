@@ -41,8 +41,8 @@ export const Footer: React.FC = () => {
             <a href="#about" onClick={(e) => { e.preventDefault(); scrollTo('about'); }} className="hover:text-[var(--text-primary)] transition-colors">
               About
             </a>
-            <a href="#skills" onClick={(e) => { e.preventDefault(); scrollTo('skills'); }} className="hover:text-[var(--text-primary)] transition-colors">
-              Expertise
+            <a href="#education" onClick={(e) => { e.preventDefault(); scrollTo('education'); }} className="hover:text-[var(--text-primary)] transition-colors">
+              Education
             </a>
             <a href="#projects" onClick={(e) => { e.preventDefault(); scrollTo('projects'); }} className="hover:text-[var(--text-primary)] transition-colors">
               Projects
@@ -50,8 +50,8 @@ export const Footer: React.FC = () => {
             <a href="#certificates" onClick={(e) => { e.preventDefault(); scrollTo('certificates'); }} className="hover:text-[var(--text-primary)] transition-colors">
               Certifications
             </a>
-            <a href="#education" onClick={(e) => { e.preventDefault(); scrollTo('education'); }} className="hover:text-[var(--text-primary)] transition-colors">
-              Education
+            <a href="#skills" onClick={(e) => { e.preventDefault(); scrollTo('skills'); }} className="hover:text-[var(--text-primary)] transition-colors">
+              Expertise
             </a>
             <a href="/about/" className="hover:text-[var(--text-primary)] transition-colors">
               Profile Page

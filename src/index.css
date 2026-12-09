@@ -2,31 +2,31 @@
 
 /* =========================================================
    PRAVEENKUMAR MOKASHI — DEVSECOPS & CYBERSECURITY PORTFOLIO
-   Dark Emerald Engineering Design System
+   Cyber Cyan & Deep Slate Design System
    ========================================================= */
 
 :root,
 [data-theme="dark"] {
-  --bg:                #090D0B;
-  --secondary:         #111813;
-  --surface:           #151E18;
-  --cards:             #151E18;
-  --border:            #25352C;
-  --border-bright:     #10B981;
+  --bg:                #0B0F17;
+  --secondary:         #111827;
+  --surface:           #161F30;
+  --cards:             #161F30;
+  --border:            #26334A;
+  --border-bright:     #06B6D4;
 
-  --text-primary:      #F5F7F5;
-  --text-secondary:    #A1AAA8;
-  --text-muted:        #6E7B74;
+  --text-primary:      #F8FAFC;
+  --text-secondary:    #94A3B8;
+  --text-muted:        #64748B;
 
-  /* Refined Emerald Accent System */
-  --emerald:           #10B981;
-  --emerald-secondary: #059669;
-  --emerald-light:     #34D399;
-  --emerald-dim:       rgba(16, 185, 129, 0.12);
+  /* Cyber Cyan Accent System */
+  --emerald:           #06B6D4;
+  --emerald-secondary: #0891B2;
+  --emerald-light:     #22D3EE;
+  --emerald-dim:       rgba(6, 182, 212, 0.12);
 
   /* Compatibility aliases */
-  --accent:            #10B981;
-  --accent-dim:        rgba(16, 185, 129, 0.12);
+  --accent:            #06B6D4;
+  --accent-dim:        rgba(6, 182, 212, 0.12);
 
   --shadow-sm:         0 1px 3px rgba(0, 0, 0, 0.35);
   --shadow-md:         0 12px 28px -6px rgba(0, 0, 0, 0.55);
@@ -34,28 +34,28 @@
 }
 
 [data-theme="light"] {
-  --bg:                #F6F8F7;
-  --secondary:         #EDF2EF;
+  --bg:                #F5F8FC;
+  --secondary:         #EBF1F8;
   --surface:           #FFFFFF;
   --cards:             #FFFFFF;
-  --border:            #D6E0DA;
-  --border-bright:     #059669;
+  --border:            #D3DFEC;
+  --border-bright:     #0891B2;
 
-  --text-primary:      #090D0B;
-  --text-secondary:    #4A5850;
-  --text-muted:        #6E7B74;
+  --text-primary:      #0F172A;
+  --text-secondary:    #475569;
+  --text-muted:        #64748B;
 
-  --emerald:           #059669;
-  --emerald-secondary: #047857;
-  --emerald-light:     #10B981;
-  --emerald-dim:       rgba(5, 150, 105, 0.10);
+  --emerald:           #0891B2;
+  --emerald-secondary: #0E7490;
+  --emerald-light:     #06B6D4;
+  --emerald-dim:       rgba(8, 145, 178, 0.10);
 
-  --accent:            #059669;
-  --accent-dim:        rgba(5, 150, 105, 0.10);
+  --accent:            #0891B2;
+  --accent-dim:        rgba(8, 145, 178, 0.10);
 
-  --shadow-sm:         0 1px 3px rgba(9, 13, 11, 0.06);
-  --shadow-md:         0 12px 28px -6px rgba(9, 13, 11, 0.08);
-  --shadow-lg:         0 24px 56px -12px rgba(9, 13, 11, 0.12);
+  --shadow-sm:         0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md:         0 12px 28px -6px rgba(15, 23, 42, 0.08);
+  --shadow-lg:         0 24px 56px -12px rgba(15, 23, 42, 0.12);
 }
 
 @layer base {
@@ -67,8 +67,8 @@
   }
 
   ::selection {
-    background-color: #10B981;
-    color: #090D0B;
+    background-color: #06B6D4;
+    color: #0B0F17;
   }
 
   .font-space {
@@ -78,6 +78,39 @@
   .font-mono {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
   }
+}
+
+.premium-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+[data-theme="light"] .premium-card {
+  box-shadow: var(--shadow-sm);
+}
+
+.premium-card:hover {
+  border-color: color-mix(in srgb, var(--emerald) 55%, var(--border));
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background-color: var(--emerald-dim);
+  border: 1px solid color-mix(in srgb, var(--emerald) 28%, transparent);
+  color: var(--emerald-light);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 @media (prefers-reduced-motion: reduce) {

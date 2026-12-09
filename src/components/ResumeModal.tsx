@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Download, Printer, Copy, Check, ExternalLink, Link2, FileText, RefreshCw } from 'lucide-react';
+import { X, Download, Printer, Copy, Check, ExternalLink, Link2, FileText } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 interface ResumeModalProps {
@@ -10,29 +10,17 @@ interface ResumeModalProps {
 export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
   const [copiedText, setCopiedText] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
-  const [isMobileDevice, setIsMobileDevice] = useState<boolean>(false);
-  const [forceEmbedded, setForceEmbedded] = useState<boolean>(false);
 
   const resumePdfUrl = `${import.meta.env.BASE_URL}Praveen_resume.pdf`;
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    const checkDevice = () => {
-      const ua = navigator.userAgent || '';
-      const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
-      const isNarrowScreen = window.innerWidth < 768;
-      // In modern browsers, navigator.pdfViewerEnabled indicates native inline PDF rendering
-      const hasNativePdfViewer = 'pdfViewerEnabled' in navigator ? Boolean(navigator.pdfViewerEnabled) : !isMobileUA;
-
-      // Mobile engines (especially Android Chrome) do not support inline PDF plugins in frames/objects
-      setIsMobileDevice(isMobileUA || isNarrowScreen || !hasNativePdfViewer);
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
     };
-
-    checkDevice();
-    window.addEventListener('resize', checkDevice);
-    return () => window.removeEventListener('resize', checkDevice);
-  }, []);
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
 
   const handlePrint = () => {
     // Open the official Praveen_resume.pdf in a new tab with browser vector print controls
@@ -98,8 +86,6 @@ English • Marathi • Kannada • Hindi`;
     setTimeout(() => setCopiedText(false), 2200);
   };
 
-  const showMobileView = isMobileDevice && !forceEmbedded;
-
   return (
     <AnimatePresence>
       {isOpen && (
@@ -117,7 +103,7 @@ English • Marathi • Kannada • Hindi`;
             style={{
               background: 'var(--surface)',
               border: '1px solid var(--border)',
-              boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.85), 0 0 35px -5px rgba(0, 240, 255, 0.2)',
+              boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.85), 0 0 35px -5px rgba(16, 185, 129, 0.2)',
             }}
           >
             {/* Modal Top Controls Bar */}
@@ -126,11 +112,11 @@ English • Marathi • Kannada • Hindi`;
               style={{ background: 'var(--secondary)' }}
             >
               <div className="flex items-center gap-2.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[var(--green)] animate-ping" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--emerald)] animate-ping" />
                 <span className="font-space font-bold text-sm sm:text-lg text-[var(--text-primary)] truncate max-w-[200px] sm:max-w-none">
                   Praveenkumar Mokashi — Official Resume
                 </span>
-                <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[var(--surface)] text-[var(--neon-cyan)] border border-[var(--border)] font-semibold hidden md:inline">
+                <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[var(--surface)] text-[var(--emerald-light)] border border-[var(--border)] font-semibold hidden md:inline">
                   Praveen_resume.pdf
                 </span>
               </div>
@@ -141,7 +127,7 @@ English • Marathi • Kannada • Hindi`;
                 <a
                   href={resumePdfUrl}
                   download="Praveen_resume.pdf"
-                  className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl font-sans text-xs font-bold text-white bg-[var(--electric-blue)] hover:brightness-110 shadow-sm transition-all"
+                  className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl font-sans text-xs font-bold text-white bg-gradient-to-r from-[var(--emerald)] to-[var(--emerald-secondary)] hover:brightness-110 shadow-sm transition-all"
                   title="Download Praveen_resume.pdf"
                 >
                   <Download className="w-3.5 h-3.5" />
@@ -154,37 +140,39 @@ English • Marathi • Kannada • Hindi`;
                   href={resumePdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl font-sans text-xs font-semibold text-[var(--text-primary)] bg-[var(--surface)] hover:bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--neon-cyan)] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl font-sans text-xs font-semibold text-[var(--text-primary)] bg-[var(--surface)] hover:bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--emerald)] transition-colors"
                   title="Open Praveen_resume.pdf in new tab"
                 >
-                  <ExternalLink className="w-3.5 h-3.5 text-[var(--neon-cyan)]" />
+                  <ExternalLink className="w-3.5 h-3.5 text-[var(--emerald-light)]" />
                   <span className="hidden sm:inline">Open PDF</span>
                 </a>
 
                 {/* 3. Print PDF Button */}
                 <button
+                  type="button"
                   onClick={handlePrint}
-                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl font-sans text-xs font-semibold text-[var(--text-primary)] bg-[var(--surface)] hover:bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--electric-blue)] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl font-sans text-xs font-semibold text-[var(--text-primary)] bg-[var(--surface)] hover:bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--emerald)] transition-colors cursor-pointer"
                   title="Print Praveen_resume.pdf"
                 >
-                  <Printer className="w-3.5 h-3.5 text-[var(--electric-blue)]" />
+                  <Printer className="w-3.5 h-3.5 text-[var(--emerald)]" />
                   <span className="hidden sm:inline">Print</span>
                 </button>
 
                 {/* 4. Copy Link Button */}
                 <button
+                  type="button"
                   onClick={handleCopyLink}
-                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl font-sans text-xs font-semibold text-[var(--text-primary)] bg-[var(--surface)] hover:bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--neon-cyan)] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl font-sans text-xs font-semibold text-[var(--text-primary)] bg-[var(--surface)] hover:bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--emerald)] transition-colors cursor-pointer"
                   title="Copy Direct Link to Resume PDF"
                 >
                   {copiedLink ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-[var(--green)]" />
-                      <span className="text-[var(--green)] hidden sm:inline">Copied Link</span>
+                      <Check className="w-3.5 h-3.5 text-[var(--emerald-light)]" />
+                      <span className="text-[var(--emerald-light)] hidden sm:inline">Copied Link</span>
                     </>
                   ) : (
                     <>
-                      <Link2 className="w-3.5 h-3.5 text-[var(--neon-cyan)]" />
+                      <Link2 className="w-3.5 h-3.5 text-[var(--emerald-light)]" />
                       <span className="hidden sm:inline">Copy Link</span>
                     </>
                   )}
@@ -192,14 +180,15 @@ English • Marathi • Kannada • Hindi`;
 
                 {/* 5. Copy Text Button */}
                 <button
+                  type="button"
                   onClick={handleCopyText}
-                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl font-sans text-xs font-semibold text-[var(--text-primary)] bg-[var(--surface)] hover:bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--green)] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl font-sans text-xs font-semibold text-[var(--text-primary)] bg-[var(--surface)] hover:bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--emerald)] transition-colors cursor-pointer"
                   title="Copy Plain Text Resume"
                 >
                   {copiedText ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-[var(--green)]" />
-                      <span className="text-[var(--green)] hidden sm:inline">Copied</span>
+                      <Check className="w-3.5 h-3.5 text-[var(--emerald-light)]" />
+                      <span className="text-[var(--emerald-light)] hidden sm:inline">Copied</span>
                     </>
                   ) : (
                     <>
@@ -211,8 +200,9 @@ English • Marathi • Kannada • Hindi`;
 
                 {/* 6. Close Button */}
                 <button
+                  type="button"
                   onClick={onClose}
-                  className="p-1.5 sm:p-2 rounded-xl text-[var(--text-muted)] hover:text-white hover:bg-white/10 transition-colors focus:outline-none cursor-pointer ml-1"
+                  className="p-1.5 sm:p-2 rounded-xl text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface)] transition-colors focus:outline-none cursor-pointer ml-1"
                   aria-label="Close dialog"
                 >
                   <X className="w-5 h-5" />
@@ -220,185 +210,38 @@ English • Marathi • Kannada • Hindi`;
               </div>
             </div>
 
-            {/* Modal Body: Embedded PDF or Mobile-Friendly Interactive Card */}
-            <div className="w-full flex-1 p-2 sm:p-3 bg-neutral-900/60 flex flex-col overflow-hidden relative">
-              {showMobileView ? (
-                /* Mobile & Fallback View: Graceful, high-visibility layout */
-                <div className="w-full h-full overflow-y-auto px-2 py-3 flex flex-col gap-3.5">
-                  {/* Hero Notice Card */}
-                  <div
-                    className="p-4 sm:p-5 rounded-2xl border flex flex-col gap-3 shadow-lg"
-                    style={{
-                      background: 'var(--surface)',
-                      borderColor: 'var(--border)',
-                    }}
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-xl bg-[var(--secondary)] border border-[var(--border)] flex items-center justify-center">
-                          <FileText className="w-4 h-4 text-[var(--neon-cyan)]" />
-                        </div>
-                        <div>
-                          <div className="font-space font-bold text-sm text-[var(--text-primary)]">
-                            Praveen_resume.pdf
-                          </div>
-                          <div className="font-mono text-[10px] text-[var(--green)] font-semibold">
-                            Official Verified PDF &bull; Same-Origin
-                          </div>
-                        </div>
-                      </div>
-                      <span className="font-mono text-[10px] px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--text-muted)] border border-[var(--border)]">
-                        Mobile Mode
-                      </span>
-                    </div>
-
-                    <p className="font-sans text-xs text-[var(--text-secondary)] leading-relaxed m-0">
-                      Mobile browsers use your device's native PDF reader for full pinch-to-zoom, search, and crisp vector rendering.
-                    </p>
-
-                    {/* Primary Big Touch Buttons for Mobile */}
-                    <div className="grid grid-cols-1 xs:grid-cols-2 gap-2.5 pt-1">
-                      <a
-                        href={resumePdfUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-sans text-xs font-bold text-white bg-[var(--electric-blue)] hover:brightness-110 shadow-md transition-all active:scale-[0.98]"
-                      >
-                        <ExternalLink className="w-4 h-4" />
-                        <span>Open Fullscreen PDF</span>
-                      </a>
-
-                      <a
-                        href={resumePdfUrl}
-                        download="Praveen_resume.pdf"
-                        className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-sans text-xs font-semibold text-[var(--text-primary)] bg-[var(--secondary)] hover:bg-white/10 border border-[var(--border)] hover:border-[var(--neon-cyan)] transition-all active:scale-[0.98]"
-                      >
-                        <Download className="w-4 h-4 text-[var(--neon-cyan)]" />
-                        <span>Download to Device</span>
-                      </a>
-                    </div>
-                  </div>
-
-                  {/* Immediate Readable Resume Summary Card */}
-                  <div
-                    className="p-4 sm:p-5 rounded-2xl border flex flex-col gap-3.5 text-left shadow-lg"
-                    style={{
-                      background: 'var(--surface)',
-                      borderColor: 'var(--border)',
-                    }}
-                  >
-                    <div>
-                      <h3 className="font-space font-bold text-base text-[var(--text-primary)] tracking-wide">
-                        PRAVEENKUMAR MOKASHI
-                      </h3>
-                      <p className="font-mono text-xs text-[var(--neon-cyan)] font-semibold mt-0.5">
-                        ECE UNDERGRADUATE | CYBERSECURITY & CLOUD SECURITY
-                      </p>
-                      <p className="font-sans text-[11px] text-[var(--text-muted)] mt-1">
-                        Bengaluru, India &bull; East West Institute of Technology (EWIT)
-                      </p>
-                    </div>
-
-                    <div className="border-t border-[var(--border)] pt-3">
-                      <div className="font-mono text-[10px] uppercase font-bold text-[var(--electric-blue)] tracking-wider">
-                        Professional Summary
-                      </div>
-                      <p className="font-sans text-xs text-[var(--text-secondary)] leading-relaxed mt-1 m-0">
-                        Electronics and Communication Engineering undergraduate with a focused interest in cybersecurity, cloud infrastructure and secure systems. Building foundational skills in Linux, Python, networking and cloud technologies through coursework, independent learning and hands-on practice.
-                      </p>
-                    </div>
-
-                    <div className="border-t border-[var(--border)] pt-3">
-                      <div className="font-mono text-[10px] uppercase font-bold text-[var(--neon-cyan)] tracking-wider">
-                        Technical Skills
-                      </div>
-                      <div className="flex flex-col gap-1.5 mt-1.5 text-xs">
-                        <div>
-                          <span className="text-[var(--text-primary)] font-medium">Cybersecurity: </span>
-                          <span className="text-[var(--text-secondary)]">Information security, cryptography fundamentals, security risk awareness</span>
-                        </div>
-                        <div>
-                          <span className="text-[var(--text-primary)] font-medium">Systems & Networking: </span>
-                          <span className="text-[var(--text-secondary)]">Linux, Windows, computer networking fundamentals, CLI</span>
-                        </div>
-                        <div>
-                          <span className="text-[var(--text-primary)] font-medium">Programming & Cloud: </span>
-                          <span className="text-[var(--text-secondary)]">Python, C, AWS fundamentals, GCP exposure, Oracle VirtualBox, Kali Linux</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="border-t border-[var(--border)] pt-3 flex flex-wrap items-center justify-between gap-2">
-                      <button
-                        onClick={() => setForceEmbedded(true)}
-                        className="inline-flex items-center gap-1.5 text-xs text-[var(--neon-cyan)] hover:underline cursor-pointer"
-                      >
-                        <RefreshCw className="w-3 h-3" />
-                        <span>Force embedded viewer anyway</span>
-                      </button>
-                      <button
-                        onClick={handleCopyText}
-                        className="inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)] hover:text-white cursor-pointer"
-                      >
-                        <Copy className="w-3 h-3" />
-                        <span>{copiedText ? 'Copied Full Text' : 'Copy Full Text'}</span>
-                      </button>
-                    </div>
-                  </div>
+            {/* Modal Body: Clean Praveen_resume.pdf Open / Download Card */}
+            <div className="w-full flex-1 p-2 sm:p-3 bg-[var(--bg)]/70 flex flex-col overflow-hidden relative">
+              <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[var(--surface)] rounded-2xl border border-[var(--border)]">
+                <div className="w-14 h-14 rounded-2xl bg-[var(--secondary)] border border-[var(--border)] flex items-center justify-center mb-3">
+                  <FileText className="w-7 h-7 text-[var(--emerald-light)]" />
                 </div>
-              ) : (
-                /* Desktop Native Vector PDF Viewer with in-tag fallback */
-                <div className="w-full h-full flex flex-col relative">
-                  {forceEmbedded && (
-                    <div className="pb-2 flex justify-end">
-                      <button
-                        onClick={() => setForceEmbedded(false)}
-                        className="text-xs text-[var(--neon-cyan)] hover:underline flex items-center gap-1 cursor-pointer bg-[var(--secondary)] px-3 py-1 rounded-lg border border-[var(--border)]"
-                      >
-                        &larr; Return to mobile view
-                      </button>
-                    </div>
-                  )}
-                  <object
-                    data={`${resumePdfUrl}#toolbar=1&navpanes=0`}
-                    type="application/pdf"
-                    className="w-full h-full rounded-2xl border border-[var(--border)] bg-white shadow-inner"
-                    title="Praveen_resume.pdf"
+                <h3 className="font-space font-bold text-lg text-[var(--text-primary)] mb-1">
+                  Praveen_resume.pdf
+                </h3>
+                <p className="font-sans text-xs text-[var(--text-secondary)] max-w-md mb-5 leading-relaxed">
+                  Use the buttons below to open or download the official vector PDF directly.
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href={resumePdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[var(--emerald)] to-[var(--emerald-secondary)] hover:brightness-110 shadow-sm transition-all"
                   >
-                    {/* Fallback displayed automatically if native PDF plugin is disabled or unavailable */}
-                    <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[var(--surface)] rounded-2xl border border-[var(--border)]">
-                      <div className="w-14 h-14 rounded-2xl bg-[var(--secondary)] border border-[var(--border)] flex items-center justify-center mb-3">
-                        <FileText className="w-7 h-7 text-[var(--neon-cyan)]" />
-                      </div>
-                      <h3 className="font-space font-bold text-lg text-[var(--text-primary)] mb-1">
-                        Praveen_resume.pdf
-                      </h3>
-                      <p className="font-sans text-xs text-[var(--text-secondary)] max-w-md mb-5 leading-relaxed">
-                        Your browser did not render the inline PDF plugin. Use the buttons below to open or download the vector PDF directly.
-                      </p>
-                      <div className="flex flex-wrap items-center justify-center gap-3">
-                        <a
-                          href={resumePdfUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-[var(--electric-blue)] hover:brightness-110 shadow-sm transition-all"
-                        >
-                          <ExternalLink className="w-4 h-4" />
-                          <span>Open Fullscreen PDF</span>
-                        </a>
-                        <a
-                          href={resumePdfUrl}
-                          download="Praveen_resume.pdf"
-                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-[var(--text-primary)] bg-[var(--secondary)] hover:bg-white/10 border border-[var(--border)] transition-all"
-                        >
-                          <Download className="w-4 h-4" />
-                          <span>Download PDF</span>
-                        </a>
-                      </div>
-                    </div>
-                  </object>
+                    <ExternalLink className="w-4 h-4" />
+                    <span>Open Fullscreen PDF</span>
+                  </a>
+                  <a
+                    href={resumePdfUrl}
+                    download="Praveen_resume.pdf"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-[var(--text-primary)] bg-[var(--secondary)] hover:border-[var(--emerald)] border border-[var(--border)] transition-all"
+                  >
+                    <Download className="w-4 h-4 text-[var(--emerald)]" />
+                    <span>Download PDF</span>
+                  </a>
                 </div>
-              )}
+              </div>
             </div>
 
             {/* Modal Bottom Footer Bar */}
@@ -407,15 +250,15 @@ English • Marathi • Kannada • Hindi`;
               style={{ background: 'var(--secondary)' }}
             >
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs text-[var(--neon-cyan)] font-semibold">Praveen_resume.pdf</span>
+                <span className="font-mono text-xs text-[var(--emerald-light)] font-semibold">Praveen_resume.pdf</span>
                 <span className="text-[var(--text-muted)]">&bull;</span>
-                <span className="text-[var(--green)] font-medium">Official Vector PDF</span>
+                <span className="text-[var(--emerald)] font-medium">Official Vector PDF</span>
               </div>
               <div className="flex items-center gap-3">
                 <a
                   href={resumePdfUrl}
                   download="Praveen_resume.pdf"
-                  className="px-4 py-2 rounded-xl font-sans text-xs font-bold text-white bg-[var(--electric-blue)] hover:brightness-110 shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 rounded-xl font-sans text-xs font-bold text-white bg-gradient-to-r from-[var(--emerald)] to-[var(--emerald-secondary)] hover:brightness-110 shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
                   title="Download Praveen_resume.pdf"
                 >
                   <Download className="w-3.5 h-3.5" />

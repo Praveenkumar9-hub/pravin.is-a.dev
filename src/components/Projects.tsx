@@ -49,7 +49,7 @@ export const Projects: React.FC = () => {
           className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 text-left"
         >
           <div className="flex flex-col gap-2">
-            <span className="font-mono text-xs font-semibold text-[var(--emerald)] uppercase tracking-wider">
+            <span className="section-eyebrow">
               03 // Featured Projects
             </span>
             <h2 className="font-space font-bold text-2xl sm:text-3xl text-[var(--text-primary)] m-0">
@@ -67,7 +67,7 @@ export const Projects: React.FC = () => {
                   onClick={() => setFilter(f.value)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-sans font-semibold transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[var(--emerald)] text-white'
+                      ? 'bg-[var(--emerald)] text-white shadow-sm'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -89,7 +89,7 @@ export const Projects: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.3, delay: idx * 0.04 }}
-                className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--emerald)]/60 transition-colors flex flex-col justify-between overflow-hidden text-left"
+                className="rounded-2xl premium-card hover:-translate-y-1 flex flex-col justify-between overflow-hidden text-left"
               >
                 {/* Clean Architectural Thumbnail Header */}
                 <div>
@@ -142,7 +142,7 @@ export const Projects: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-[#10B981] to-[#059669] shadow-sm shadow-[#10B981]/20 hover:brightness-110 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-[var(--emerald)] to-[var(--emerald-secondary)] shadow-sm shadow-[#06B6D4]/20 hover:brightness-110 transition-all cursor-pointer"
                   >
                     <FolderGit2 className="w-3.5 h-3.5" />
                     <span>View Project</span>

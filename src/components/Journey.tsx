@@ -15,8 +15,8 @@ export const Journey: React.FC = () => {
           transition={{ duration: 0.35 }}
           className="flex flex-col gap-2 mb-10 text-left"
         >
-          <span className="font-mono text-xs font-semibold text-[var(--emerald)] uppercase tracking-wider">
-            05 // Education
+          <span className="section-eyebrow">
+            02 // Education
           </span>
           <h2 className="font-space font-bold text-2xl sm:text-3xl text-[var(--text-primary)] m-0">
             Academic Timeline &amp; Activities
@@ -32,7 +32,7 @@ export const Journey: React.FC = () => {
             transition={{ duration: 0.35 }}
             className="lg:col-span-5"
           >
-            <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] flex flex-col gap-4">
+            <div className="p-6 rounded-2xl premium-card flex flex-col gap-4">
               <div className="flex items-center gap-2.5">
                 <div className="w-10 h-10 rounded-xl bg-[var(--emerald-dim)] border border-[var(--emerald)]/30 flex items-center justify-center shrink-0">
                   <GraduationCap className="w-5 h-5 text-[var(--emerald)]" />
@@ -73,11 +73,11 @@ export const Journey: React.FC = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.3, delay: idx * 0.05 }}
-                  className="relative p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--emerald)]/50 transition-colors flex flex-col gap-2.5"
+                  className="relative p-5 rounded-2xl premium-card flex flex-col gap-2.5"
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute -left-[29px] top-6 w-2.5 h-2.5 rounded-full bg-[var(--emerald)] ring-4 ring-[var(--bg)]"
+                    className="absolute -left-[29px] top-6 w-2.5 h-2.5 rounded-full bg-[var(--emerald)] shadow-[0_0_0_4px_var(--bg),0_0_12px_rgba(6,182,212,0.45)]"
                   />
 
                   <div className="flex flex-wrap items-start justify-between gap-2">

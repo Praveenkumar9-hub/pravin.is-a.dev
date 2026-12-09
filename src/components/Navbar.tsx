@@ -12,10 +12,10 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Expertise' },
+  { id: 'education', label: 'Education' },
   { id: 'projects', label: 'Projects' },
   { id: 'certificates', label: 'Certifications' },
-  { id: 'education', label: 'Education' },
+  { id: 'skills', label: 'Expertise' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -100,13 +100,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
     <header
       ref={headerRef}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
-        isScrolled ? 'py-3 backdrop-blur-xl border-b shadow-sm' : 'py-4 bg-transparent'
+        isScrolled ? 'py-3 backdrop-blur-xl border-b shadow-md shadow-black/15' : 'py-4 bg-transparent'
       }`}
       style={{
         backgroundColor: isScrolled
           ? theme === 'light'
-            ? 'rgba(246, 248, 247, 0.90)'
-            : 'rgba(9, 13, 11, 0.90)'
+            ? 'rgba(245, 248, 252, 0.90)'
+            : 'rgba(11, 15, 23, 0.90)'
           : 'transparent',
         borderColor: isScrolled ? 'var(--border)' : 'transparent',
       }}
@@ -138,8 +138,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                 }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                   isActive
-                    ? 'text-[var(--emerald-light)] bg-[var(--emerald-dim)]'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    ? 'text-[var(--emerald-light)] bg-[var(--emerald-dim)] border border-[var(--emerald)]/25'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-transparent'
                 }`}
               >
                 {item.label}
@@ -202,7 +202,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
             className="lg:hidden overflow-hidden border-t border-[var(--border)] mt-2"
             style={{
               backgroundColor:
-                theme === 'light' ? 'rgba(246, 248, 247, 0.98)' : 'rgba(9, 13, 11, 0.98)',
+                theme === 'light' ? 'rgba(245, 248, 252, 0.98)' : 'rgba(11, 15, 23, 0.98)',
             }}
           >
             <div className="max-w-6xl mx-auto px-4 py-4 flex flex-col gap-1">

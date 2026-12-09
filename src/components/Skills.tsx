@@ -27,8 +27,8 @@ export const Skills: React.FC = () => {
           transition={{ duration: 0.35 }}
           className="flex flex-col gap-2 mb-10"
         >
-          <span className="font-mono text-xs font-semibold text-[var(--emerald)] uppercase tracking-wider">
-            02 // Technical Expertise
+          <span className="section-eyebrow">
+            05 // Technical Expertise
           </span>
           <h2 className="font-space font-bold text-2xl sm:text-3xl text-[var(--text-primary)] m-0">
             Skills &amp; Learning Domains
@@ -48,7 +48,7 @@ export const Skills: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--emerald)]/50 transition-colors flex flex-col gap-4"
+                className="p-6 rounded-2xl premium-card flex flex-col gap-4"
               >
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 rounded-xl bg-[var(--emerald-dim)] border border-[var(--emerald)]/30 flex items-center justify-center shrink-0">
@@ -68,7 +68,7 @@ export const Skills: React.FC = () => {
                   {group.items.map((item) => (
                     <div
                       key={item.name}
-                      className="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)] flex flex-col gap-1"
+                      className="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--emerald)]/35 transition-colors flex flex-col gap-1"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-sans text-sm font-semibold text-[var(--text-primary)]">

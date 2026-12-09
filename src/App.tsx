@@ -31,10 +31,10 @@ export const App: React.FC = () => {
         <main className="flex-1 relative z-10 w-full flex flex-col">
           <Hero onOpenResume={() => setIsResumeOpen(true)} />
           <About onOpenResume={() => setIsResumeOpen(true)} />
-          <Skills />
+          <Journey />
           <Projects />
           <CertificatesGallery />
-          <Journey />
+          <Skills />
           <Contact />
         </main>
 
